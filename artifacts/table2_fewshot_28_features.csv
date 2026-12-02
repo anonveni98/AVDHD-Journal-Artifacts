@@ -1,0 +1,29 @@
+index,group,feature_name,formula_extraction_definition,support_mean,support_std,fisher_weight,empirical_note
+1,Group 1: Process / PID Telemetry,proc_count,"max(1, |P|) from windows.pslist.",81.60,12.58,0.0008,Weak separator
+2,Group 1: Process / PID Telemetry,proc_anomalous_ratio,"|E_flag| / proc_count, where E_flag = {p in P : s_exe(p) >= 2}.",0.038,0.052,0.0625,Core separator
+3,Group 1: Process / PID Telemetry,proc_injected_count,"|P_inj|: distinct PIDs with windows.malfind hits across top 8 candidates.",0.15,0.48,0.0134,Sparse in support
+4,Group 1: Process / PID Telemetry,proc_scripting_count,"Processes whose name is in SCRIPTING_INTERPRETERS (12 LOLBin names).",1.90,1.45,0.0006,Weak separator
+5,Group 1: Process / PID Telemetry,proc_masquerading_count,"Processes with name in STANDARD_SYSTEM_PROCS and is_system_path = False.",0.00,1.00*,0.0000,Constant 0
+6,Group 1: Process / PID Telemetry,proc_max_risk_score,"max_{p in P} min(25 * s_exe(p), 100).",66.25,39.75,0.0677,Top 4 weight
+7,Group 1: Process / PID Telemetry,proc_high_risk_pid_count,"|{p in P : s_exe(p) >= 3}|.",3.10,4.46,0.0559,Duplicate of #12
+8,Group 2: Executable (EXE) Telemetry,exe_baseline_violation_count,"Non-trusted processes unrecognized by is_proc_known (14-char EPROCESS tolerance).",3.05,4.48,0.0521,Core separator
+9,Group 2: Executable (EXE) Telemetry,exe_baseline_violation_ratio,"exe_baseline_violation_count / proc_count.",0.037,0.052,0.0583,Core separator
+10,Group 2: Executable (EXE) Telemetry,exe_user_dir_count,"Non-trusted processes in user directories (is_user_dir = True).",0.85,0.96,0.0186,Moderate signal
+11,Group 2: Executable (EXE) Telemetry,exe_mean_risk,"Mean heuristic score (1/|P|) * sum_{p in P} s_exe(p) (0.0 if empty).",0.215,0.258,0.0630,Top 5 weight
+12,Group 2: Executable (EXE) Telemetry,exe_high_risk_count,"Set equal to proc_high_risk_pid_count (|{p in P : s_exe(p) >= 3}|).",3.10,4.46,0.0559,Duplicate of #7
+13,Group 2: Executable (EXE) Telemetry,exe_unlinked_hidden_count,"1.0 if |P_inj| > 0 and |P| < 30; else 0.0.",0.00,1.00*,0.0000,Constant 0
+14,Group 2: Executable (EXE) Telemetry,exe_malware_name_match,"Matches against ATT&CK T\\d{4} regex, attack paths, or 25 malware keywords.",0.55,1.47,0.0200,Name-leakage risk
+15,Group 3: Loaded DLL Telemetry,dll_total_count,"Fixed at 450.0 when mem_image_path is set; else max(1, 15 * |D_flag|).",450.0,1.00*,0.0000,Constant 450
+16,Group 3: Loaded DLL Telemetry,dll_baseline_violation_count,"d in D_flag whose reasons cite baseline (s_dll >= 30).",3.00,8.06,0.0196,Scaled copy of #17
+17,Group 3: Loaded DLL Telemetry,dll_baseline_violation_ratio,"dll_baseline_violation_count / max(1, dll_total_count).",0.0067,0.0179,0.0196,Equal w_j to #16
+18,Group 3: Loaded DLL Telemetry,dll_user_dir_count,"d in D_flag loaded from user-writable paths (is_user_dir).",3.85,7.38,0.0317,Moderate signal
+19,Group 3: Loaded DLL Telemetry,dll_proxy_target_count,"d in D_flag matching KNOWN_PROXY_TARGETS (19 target DLLs).",0.20,0.60,0.0152,Identical to #20
+20,Group 3: Loaded DLL Telemetry,dll_side_loading_count,"d in D_flag whose reasons cite proxying or non-system.",0.20,0.60,0.0152,Identical to #19
+21,Group 3: Loaded DLL Telemetry,dll_max_score,"max_{d in D_flag} s_dll(d) (0.0 if D_flag = empty; capped at 100).",29.25,31.55,0.0520,Core DLL signal
+22,Group 3: Loaded DLL Telemetry,dll_affected_pids_ratio,"|{pid(d) : d in D_flag}| / proc_count.",0.0137,0.0210,0.0163,Moderate signal
+23,Group 3: Loaded DLL Telemetry,dll_high_risk_count,"|{d in D_flag : s_dll(d) >= 50}|.",2.65,7.07,0.0199,Moderate signal
+24,Group 4: Composite Cross-Vector,composite_artifact_density,"(|E_flag| + |D_flag|) / proc_count.",0.095,0.132,0.0726,Top 3 weight
+25,Group 4: Composite Cross-Vector,composite_injection_ratio,"|P_inj| / proc_count.",0.0017,0.0054,0.0134,Sparse in support
+26,Group 4: Composite Cross-Vector,composite_threat_magnitude,"min(1.0, 0.4 * proc_max_risk_score/100 + 0.4 * dll_max_score/100 + 0.2 * |P_inj|).",0.412,0.304,0.0835,Top 2 weight
+27,Group 4: Composite Cross-Vector,composite_baseline_conformance,"max(0.0, 1.0 - (exe_baseline_violation_count + dll_baseline_violation_count) / max(10, proc_count + dll_total_count)).",0.9887,0.0171,0.0673,Benign-higher
+28,Group 4: Composite Cross-Vector,composite_entropy_index,"min(1.0, 0.15 * proc_high_risk_pid_count + 0.25 * |P_inj|).",0.343,0.371,0.1049,Highest weight
