@@ -1,6 +1,7 @@
-# Avoid pushing duplicate root PDFs (canonical copy lives in artifacts/)
+# Avoid pushing duplicate root PDFs (canonical copies live in artifacts/)
 /avdhd_feature_tables.pdf
 /AVDHD_Github_Artifacts.pdf
+/AVDHD_listing.pdf
 
 .DS_Store
 Thumbs.db

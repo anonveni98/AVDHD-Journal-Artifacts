@@ -17,7 +17,7 @@
 > **Institution:** School of Electrical Engineering & Computer Science (SEECS), National University of Sciences and Technology (NUST), Islamabad, Pakistan  
 > **Artifact Repository:** [https://github.com/anonveni98/AVDHD-Journal-Artifacts](https://github.com/anonveni98/AVDHD-Journal-Artifacts)
 
-[Artifact Index](#artifact-index--citable-links) • [Table 1 (26 Features)](#table-1-supervised-dll--module-scoring-model-26-features) • [Table 2 (28 Features)](#table-2-few-shot-prototypical-memory-image-classifier-28-features) • [Support Set](#few-shot-reference-support-set-n--20) • [Figures](#architectural--methodology-figures) • [Screenshots](#system-screenshots) • [Video Demo](#demonstration-video)
+[Artifact Index](#artifact-index--citable-links) • [Table 1 (26 Features)](#table-1-supervised-dll--module-scoring-model-26-features) • [Table 2 (28 Features)](#table-2-few-shot-prototypical-memory-image-classifier-28-features) • [Listing 1](#listing-1-baseline-loading-and-dll-mode-pre-filter) • [Support Set](#few-shot-reference-support-set-n--20) • [Figures](#architectural--methodology-figures) • [Screenshots](#system-screenshots) • [Video Demo](#demonstration-video)
 
 </div>
 
@@ -44,6 +44,7 @@ Use the direct links below when citing specific tables, specifications, figures,
 | :--- | :--- | :--- |
 | **Repository Root** | Main companion artifact repository | [https://github.com/anonveni98/AVDHD-Journal-Artifacts](https://github.com/anonveni98/AVDHD-Journal-Artifacts) |
 | **Complete Specification PDF** | 3-page typeset specification of Table 1 & Table 2 | [`artifacts/AVDHD_Github_Artifacts.pdf`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/AVDHD_Github_Artifacts.pdf) |
+| **Listing 1 (Code Listing PDF)** | Supplementary Code Listing: Baseline Loading & DLL-Mode Pre-Filter | [`artifacts/AVDHD_listing.pdf`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/AVDHD_listing.pdf) |
 | **Table 1 (Markdown & CSV)** | 26-feature Supervised DLL / Module Scoring Model | [`artifacts/table1_supervised_26_features.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/table1_supervised_26_features.md) • [`.csv`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/table1_supervised_26_features.csv) |
 | **Table 2 (Markdown & CSV)** | 28-feature Few-Shot Memory-Image Classifier & Fisher Weights | [`artifacts/table2_fewshot_28_features.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/table2_fewshot_28_features.md) • [`.csv`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/table2_fewshot_28_features.csv) |
 | **Support Set Listing** | 20-image reference support set (10 Benign vs. 10 Malicious) | [`artifacts/support_set_20_images.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/support_set_20_images.md) |
@@ -132,6 +133,51 @@ Class probabilities are emitted via softmax over $`-d_k / T`$ with $`T = 1.2`$. 
 | 26 | Composite | `composite_threat_magnitude` | $`\min(1.0,\ 0.4 \cdot \text{proc\_max\_risk\_score}/100 + 0.4 \cdot \text{dll\_max\_score}/100 + 0.2\lvert \mathcal{P}_{\text{inj}} \rvert)`$. | `0.412 ± 0.304` | `0.0835` | Top 2 weight |
 | 27 | Composite | `composite_baseline_conformance` | $`\max(0.0,\ 1.0 - (\text{exe\_baseline\_violation\_count} + \text{dll\_baseline\_violation\_count}) / \max(10,\ \text{proc\_count} + \text{dll\_total\_count}))`$. | `0.9887 ± 0.0171` | `0.0673` | Benign-higher |
 | 28 | Composite | `composite_entropy_index` | $`\min(1.0,\ 0.15 \cdot \text{proc\_high\_risk\_pid\_count} + 0.25\lvert \mathcal{P}_{\text{inj}} \rvert)`$. | `0.343 ± 0.371` | `0.1049` | Highest weight |
+
+---
+
+## Listing 1: Baseline Loading and DLL-Mode Pre-Filter
+
+Supplementary Python implementation of the baseline loader (`load_known_artifacts` in `src/utils/db.py`) and the exact-match DLL-mode pre-filter (`run_dll_mode` in `src/main.py`).
+
+> **Citable PDF:** [`artifacts/AVDHD_listing.pdf`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/AVDHD_listing.pdf)
+
+```python
+# src/utils/db.py
+def _norm(val):
+    if not val:
+        return ''
+    return str(val).strip().lower().replace('/', '\\')
+
+def load_known_artifacts(conn, table_name=None):
+    tbl = get_metadata_table(conn, preferred_table=table_name)
+    cur = conn.cursor()
+    cur.execute(f"SELECT file_name_lower, file_path_lower FROM {tbl}")
+    rows = cur.fetchall()
+    names = set()
+    name_path = set()
+    name_to_paths = {}
+    for name, path in rows:
+        if not name:
+            continue
+        n_name = _norm(name)
+        n_path = _norm(path)
+        names.add(n_name)
+        name_path.add((n_name, n_path))
+        name_to_paths.setdefault(n_name, set()).add(n_path)
+    return names, name_path, name_to_paths
+
+# src/main.py, run_dll_mode (normalize_path applies the same
+# normalisation as _norm), once per row of windows.dlllist
+name_lower = normalize_path(dll_name)
+path_lower = normalize_path(dll_path)
+if (name_lower, path_lower) in known_name_path:
+    clean_count += 1
+    result = {..., "status": "clean", "score": 0,
+              "reasons": ["Exact baseline match (pre-filtered)"], ...}
+    all_results.append(result)
+    continue
+```
 
 ---
 
