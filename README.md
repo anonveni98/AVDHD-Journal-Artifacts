@@ -73,7 +73,7 @@ The supervised module scorer (`DLLScoringEngine`) trains a **Random Forest** (`d
 | 10 | Threat Intel | `mitre_technique_id` | Ordinal `{0, 1, 2, 3}` (CSV: `{0, 1}`) | Encodes ATT&CK mapping: `2` (`T1574.002` side-loading) if `is_same_dir_as_parent_exe = 1` and `is_hijacklibs_target = 1`; `1` (`T1574.001` search-order) if `hijacklibs_mismatch = 1`; `0` otherwise. | `0.2637` / `0` |
 | 11 | Static PE | `file_size` | Integer (bytes; CSV: `{0, 5632}`) | File size in bytes on disk (`os.path.getsize`); `0` if absent or `< 64` bytes. Non-zero in 10 synthetic proxy rows in CSV. | `0.0000` / `0` |
 | 12 | Static PE | `num_sections` | Integer (CSV: `{0, 3}`) | Count of PE sections (`len(pe.sections)` via `pefile`, or COFF header `NumberOfSections` fallback). Non-zero in 10 CSV rows. | `0.0000` / `0` |
-| 13 | Static PE | `text_section_entropy` | Float `[0, 8]` (CSV: `{0, 0.1458}`) | Shannon entropy $H = -\sum_{b=0}^{255} p_b \log_2 p_b$ of section `.text` or code (first section if absent; first 4,096 bytes in fallback). Non-zero in 10 CSV rows. | `0.0000` / `0` |
+| 13 | Static PE | `text_section_entropy` | Float `[0, 8]` (CSV: `{0, 0.1458}`) | Shannon entropy $`H = -\sum_{b=0}^{255} p_b \log_2 p_b`$ of section `.text` or code (first section if absent; first 4,096 bytes in fallback). Non-zero in 10 CSV rows. | `0.0000` / `0` |
 | 14 | Static PE | `max_section_entropy` | Float `[0, 8]` (CSV: `{0, 7.8034}`) | Maximum Shannon entropy across all parsed PE sections (whole binary in pure-Python fallback). Non-zero in 10 CSV rows. | `0.0000` / `0` |
 | 15 | Static PE | `has_high_entropy` | Binary `{0, 1}` | `1` if `max_section_entropy > 6.8`; else `0`. Non-zero in 10 CSV rows. | `0.0000` / `0` |
 | 16 | Static PE | `num_exported_functions` | Integer (CSV: `0`) | Count of exported symbols in `DIRECTORY_ENTRY_EXPORT.symbols`. Constant `0` in training CSV. | `0.0000` / `0` |
@@ -92,44 +92,46 @@ The supervised module scorer (`DLLScoringEngine`) trains a **Random Forest** (`d
 
 ## Table 2: Few-Shot Prototypical Memory-Image Classifier (28 Features)
 
-The few-shot classifier (`FewShotForensicEngine`) summarizes an entire memory image as a 28-dimensional vector $\mathbf{x} \in \mathbb{R}^{28}$ spanning Process/PID (7), Executable (7), Loaded DLL (9), and Composite Cross-Vector (5) indicators. On the $N = 20$ support set (10 benign, 10 malicious), each feature is z-score standardized using support mean $\mu_j$ and standard deviation $\sigma_j$ (clamped to $1.0$ when $\sigma_j = 0$). Class prototypes $\mathbf{c}_{\text{ben}}$ and $\mathbf{c}_{\text{mal}}$ equal the standardized class means, and normalized Fisher discriminant weights are given by:
+The few-shot classifier (`FewShotForensicEngine`) summarizes an entire memory image as a 28-dimensional vector $`\mathbf{x} \in \mathbb{R}^{28}`$ spanning Process/PID (7), Executable (7), Loaded DLL (9), and Composite Cross-Vector (5) indicators. On the $`N = 20`$ support set (10 benign, 10 malicious), each feature is z-score standardized using support mean $`\mu_j`$ and standard deviation $`\sigma_j`$ (clamped to `1.0` when $`\sigma_j = 0`$). Class prototypes $`\mathbf{c}_{\text{ben}}`$ and $`\mathbf{c}_{\text{mal}}`$ equal the standardized class means, and normalized Fisher discriminant weights are given by:
 
-$$w_j = \frac{\tilde{w}_j}{\sum_{r=1}^{28} \tilde{w}_r}, \qquad \tilde{w}_j = \frac{(\mu_{\text{mal},j}^{(z)} - \mu_{\text{ben},j}^{(z)})^2}{\sigma_{\text{ben},j}^{(z)2} + \sigma_{\text{mal},j}^{(z)2} + 10^{-4}}, \qquad d_k(\mathbf{z}) = \sqrt{\sum_{j=1}^{28} w_j (z_j - c_{k,j})^2}$$
+```math
+w_j = \frac{\tilde{w}_j}{\sum_{r=1}^{28} \tilde{w}_r}, \qquad \tilde{w}_j = \frac{(\mu_{\text{mal},j}^{(z)} - \mu_{\text{ben},j}^{(z)})^2}{\sigma_{\text{ben},j}^{(z)2} + \sigma_{\text{mal},j}^{(z)2} + 10^{-4}}, \qquad d_k(\mathbf{z}) = \sqrt{\sum_{j=1}^{28} w_j (z_j - c_{k,j})^2}
+```
 
-Class probabilities are emitted via softmax over $-d_k / T$ with $T = 1.2$. Let $\mathcal{P}$ denote the enumerated `windows.pslist` process set, $\mathcal{P}_{\text{inj}}$ the set of distinct PIDs returned by `windows.malfind` across the top 8 candidate PIDs, $s_{\text{exe}}(p)$ the heuristic process score, $\mathcal{E}_{\text{flag}} = \{p \in \mathcal{P} : s_{\text{exe}}(p) \ge 2\}$, and $\mathcal{D}_{\text{flag}}$ the set of DLL instances scoring $s_{\text{dll}}(d) \ge 30$ across the inspected PIDs. Asterisks (`*`) mark zero-variance features whose standardization denominator $\sigma_j$ is clamped to `1.0`.
+Class probabilities are emitted via softmax over $`-d_k / T`$ with $`T = 1.2`$. Let $`\mathcal{P}`$ denote the enumerated `windows.pslist` process set, $`\mathcal{P}_{\text{inj}}`$ the set of distinct PIDs returned by `windows.malfind` across the top 8 candidate PIDs, $`s_{\text{exe}}(p)`$ the heuristic process score, $`\mathcal{E}_{\text{flag}} = \{p \in \mathcal{P} : s_{\text{exe}}(p) \ge 2\}`$, and $`\mathcal{D}_{\text{flag}}`$ the set of DLL instances scoring $`s_{\text{dll}}(d) \ge 30`$ across the inspected PIDs. Asterisks (`*`) mark zero-variance features whose standardization denominator $`\sigma_j`$ is clamped to `1.0`.
 
 > **Citable File:** [`artifacts/table2_fewshot_28_features.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/table2_fewshot_28_features.md) | **CSV:** [`artifacts/table2_fewshot_28_features.csv`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/table2_fewshot_28_features.csv)
 
-| # | Group | Feature Name | Formula / Extraction Definition | Support $\mu \pm \sigma$ | Weight $w_j$ | Empirical Note |
+| # | Group | Feature Name | Formula / Extraction Definition | Support $`\mu \pm \sigma`$ | Weight $`w_j`$ | Empirical Note |
 | :-: | :--- | :--- | :--- | :---: | :---: | :--- |
-| 1 | PID Telemetry | `proc_count` | $\max(1, |\mathcal{P}|)$ from `windows.pslist`. | `81.60 ± 12.58` | `0.0008` | Weak separator |
-| 2 | PID Telemetry | `proc_anomalous_ratio` | $|\mathcal{E}_{\text{flag}}| / \text{proc\_count}$, where $\mathcal{E}_{\text{flag}} = \{p \in \mathcal{P} : s_{\text{exe}}(p) \ge 2\}$. | `0.038 ± 0.052` | `0.0625` | Core separator |
-| 3 | PID Telemetry | `proc_injected_count` | $|\mathcal{P}_{\text{inj}}|$: distinct PIDs with `windows.malfind` hits across top 8 candidates. | `0.15 ± 0.48` | `0.0134` | Sparse in support |
+| 1 | PID Telemetry | `proc_count` | $`\max(1, \lvert \mathcal{P} \rvert)`$ from `windows.pslist`. | `81.60 ± 12.58` | `0.0008` | Weak separator |
+| 2 | PID Telemetry | `proc_anomalous_ratio` | $`\lvert \mathcal{E}_{\text{flag}} \rvert / \text{proc\_count}`$, where $`\mathcal{E}_{\text{flag}} = \{p \in \mathcal{P} : s_{\text{exe}}(p) \ge 2\}`$. | `0.038 ± 0.052` | `0.0625` | Core separator |
+| 3 | PID Telemetry | `proc_injected_count` | $`\lvert \mathcal{P}_{\text{inj}} \rvert`$: distinct PIDs with `windows.malfind` hits across top 8 candidates. | `0.15 ± 0.48` | `0.0134` | Sparse in support |
 | 4 | PID Telemetry | `proc_scripting_count` | Processes whose name is in `SCRIPTING_INTERPRETERS` (12 LOLBin names). | `1.90 ± 1.45` | `0.0006` | Weak separator |
 | 5 | PID Telemetry | `proc_masquerading_count` | Processes with name in `STANDARD_SYSTEM_PROCS` and `is_system_path = False`. | `0.00 ± 1.00*` | `0.0000` | Constant 0 |
-| 6 | PID Telemetry | `proc_max_risk_score` | $\max_{p \in \mathcal{P}} \min(25 \cdot s_{\text{exe}}(p), 100)$. | `66.25 ± 39.75` | `0.0677` | Top 4 weight |
-| 7 | PID Telemetry | `proc_high_risk_pid_count` | $|\{p \in \mathcal{P} : s_{\text{exe}}(p) \ge 3\}|$. | `3.10 ± 4.46` | `0.0559` | Duplicate of #12 |
+| 6 | PID Telemetry | `proc_max_risk_score` | $`\max_{p \in \mathcal{P}} \min(25 \cdot s_{\text{exe}}(p), 100)`$. | `66.25 ± 39.75` | `0.0677` | Top 4 weight |
+| 7 | PID Telemetry | `proc_high_risk_pid_count` | $`\lvert \{p \in \mathcal{P} : s_{\text{exe}}(p) \ge 3\} \rvert`$. | `3.10 ± 4.46` | `0.0559` | Duplicate of #12 |
 | 8 | EXE Telemetry | `exe_baseline_violation_count` | Non-trusted processes unrecognized by `is_proc_known` (14-char `EPROCESS` tolerance). | `3.05 ± 4.48` | `0.0521` | Core separator |
 | 9 | EXE Telemetry | `exe_baseline_violation_ratio` | `exe_baseline_violation_count / proc_count`. | `0.037 ± 0.052` | `0.0583` | Core separator |
 | 10 | EXE Telemetry | `exe_user_dir_count` | Non-trusted processes in user directories (`is_user_dir = True`). | `0.85 ± 0.96` | `0.0186` | Moderate signal |
-| 11 | EXE Telemetry | `exe_mean_risk` | Mean heuristic score $\frac{1}{|\mathcal{P}|} \sum_{p \in \mathcal{P}} s_{\text{exe}}(p)$ (`0.0` if empty). | `0.215 ± 0.258` | `0.0630` | Top 5 weight |
-| 12 | EXE Telemetry | `exe_high_risk_count` | Set equal to `proc_high_risk_pid_count` ($|\{p \in \mathcal{P} : s_{\text{exe}}(p) \ge 3\}|$). | `3.10 ± 4.46` | `0.0559` | Duplicate of #7 |
-| 13 | EXE Telemetry | `exe_unlinked_hidden_count` | `1.0` if $|\mathcal{P}_{\text{inj}}| > 0 \land |\mathcal{P}| < 30$; else `0.0`. | `0.00 ± 1.00*` | `0.0000` | Constant 0 |
+| 11 | EXE Telemetry | `exe_mean_risk` | Mean heuristic score $`\frac{1}{\lvert \mathcal{P} \rvert} \sum_{p \in \mathcal{P}} s_{\text{exe}}(p)`$ (`0.0` if empty). | `0.215 ± 0.258` | `0.0630` | Top 5 weight |
+| 12 | EXE Telemetry | `exe_high_risk_count` | Set equal to `proc_high_risk_pid_count` ($`\lvert \{p \in \mathcal{P} : s_{\text{exe}}(p) \ge 3\} \rvert`$). | `3.10 ± 4.46` | `0.0559` | Duplicate of #7 |
+| 13 | EXE Telemetry | `exe_unlinked_hidden_count` | `1.0` if $`\lvert \mathcal{P}_{\text{inj}} \rvert > 0 \land \lvert \mathcal{P} \rvert < 30`$; else `0.0`. | `0.00 ± 1.00*` | `0.0000` | Constant 0 |
 | 14 | EXE Telemetry | `exe_malware_name_match` | Matches against ATT&CK `T\d{4}` regex, attack paths, or 25 malware keywords. | `0.55 ± 1.47` | `0.0200` | Name-leakage risk |
-| 15 | DLL Telemetry | `dll_total_count` | Fixed at `450.0` when `mem_image_path` is set; else $\max(1, 15 \cdot |\mathcal{D}_{\text{flag}}|)$. | `450.0 ± 1.00*` | `0.0000` | Constant 450 |
-| 16 | DLL Telemetry | `dll_baseline_violation_count` | $d \in \mathcal{D}_{\text{flag}}$ whose reasons cite baseline ($s_{\text{dll}} \ge 30$). | `3.00 ± 8.06` | `0.0196` | Scaled copy of #17 |
-| 17 | DLL Telemetry | `dll_baseline_violation_ratio` | `dll_baseline_violation_count / max(1, dll_total_count)`. | `0.0067 ± 0.0179` | `0.0196` | Equal $w_j$ to #16 |
-| 18 | DLL Telemetry | `dll_user_dir_count` | $d \in \mathcal{D}_{\text{flag}}$ loaded from user-writable paths (`is_user_dir`). | `3.85 ± 7.38` | `0.0317` | Moderate signal |
-| 19 | DLL Telemetry | `dll_proxy_target_count` | $d \in \mathcal{D}_{\text{flag}}$ matching `KNOWN_PROXY_TARGETS` (19 target DLLs). | `0.20 ± 0.60` | `0.0152` | Identical to #20 |
-| 20 | DLL Telemetry | `dll_side_loading_count` | $d \in \mathcal{D}_{\text{flag}}$ whose reasons cite proxying or non-system. | `0.20 ± 0.60` | `0.0152` | Identical to #19 |
-| 21 | DLL Telemetry | `dll_max_score` | $\max_{d \in \mathcal{D}_{\text{flag}}} s_{\text{dll}}(d)$ (`0.0` if $\mathcal{D}_{\text{flag}} = \emptyset$; capped at `100`). | `29.25 ± 31.55` | `0.0520` | Core DLL signal |
-| 22 | DLL Telemetry | `dll_affected_pids_ratio` | $|\{\text{pid}(d) : d \in \mathcal{D}_{\text{flag}}\}| / \text{proc\_count}$. | `0.0137 ± 0.0210` | `0.0163` | Moderate signal |
-| 23 | DLL Telemetry | `dll_high_risk_count` | $|\{d \in \mathcal{D}_{\text{flag}} : s_{\text{dll}}(d) \ge 50\}|$. | `2.65 ± 7.07` | `0.0199` | Moderate signal |
-| 24 | Composite | `composite_artifact_density` | $(|\mathcal{E}_{\text{flag}}| + |\mathcal{D}_{\text{flag}}|) / \text{proc\_count}$. | `0.095 ± 0.132` | `0.0726` | Top 3 weight |
-| 25 | Composite | `composite_injection_ratio` | $|\mathcal{P}_{\text{inj}}| / \text{proc\_count}$. | `0.0017 ± 0.0054` | `0.0134` | Sparse in support |
-| 26 | Composite | `composite_threat_magnitude` | $\min(1.0,\ 0.4 \cdot \text{proc\_max\_risk\_score}/100 + 0.4 \cdot \text{dll\_max\_score}/100 + 0.2|\mathcal{P}_{\text{inj}}|)$. | `0.412 ± 0.304` | `0.0835` | Top 2 weight |
-| 27 | Composite | `composite_baseline_conformance` | $\max(0.0,\ 1.0 - (\text{exe\_baseline\_violation\_count} + \text{dll\_baseline\_violation\_count}) / \max(10,\ \text{proc\_count} + \text{dll\_total\_count}))$. | `0.9887 ± 0.0171` | `0.0673` | Benign-higher |
-| 28 | Composite | `composite_entropy_index` | $\min(1.0,\ 0.15 \cdot \text{proc\_high\_risk\_pid\_count} + 0.25|\mathcal{P}_{\text{inj}}|)$. | `0.343 ± 0.371` | `0.1049` | Highest weight |
+| 15 | DLL Telemetry | `dll_total_count` | Fixed at `450.0` when `mem_image_path` is set; else $`\max(1, 15 \cdot \lvert \mathcal{D}_{\text{flag}} \rvert)`$. | `450.0 ± 1.00*` | `0.0000` | Constant 450 |
+| 16 | DLL Telemetry | `dll_baseline_violation_count` | $`d \in \mathcal{D}_{\text{flag}}`$ whose reasons cite baseline ($`s_{\text{dll}} \ge 30`$). | `3.00 ± 8.06` | `0.0196` | Scaled copy of #17 |
+| 17 | DLL Telemetry | `dll_baseline_violation_ratio` | `dll_baseline_violation_count / max(1, dll_total_count)`. | `0.0067 ± 0.0179` | `0.0196` | Equal $`w_j`$ to #16 |
+| 18 | DLL Telemetry | `dll_user_dir_count` | $`d \in \mathcal{D}_{\text{flag}}`$ loaded from user-writable paths (`is_user_dir`). | `3.85 ± 7.38` | `0.0317` | Moderate signal |
+| 19 | DLL Telemetry | `dll_proxy_target_count` | $`d \in \mathcal{D}_{\text{flag}}`$ matching `KNOWN_PROXY_TARGETS` (19 target DLLs). | `0.20 ± 0.60` | `0.0152` | Identical to #20 |
+| 20 | DLL Telemetry | `dll_side_loading_count` | $`d \in \mathcal{D}_{\text{flag}}`$ whose reasons cite proxying or non-system. | `0.20 ± 0.60` | `0.0152` | Identical to #19 |
+| 21 | DLL Telemetry | `dll_max_score` | $`\max_{d \in \mathcal{D}_{\text{flag}}} s_{\text{dll}}(d)`$ (`0.0` if $`\mathcal{D}_{\text{flag}} = \emptyset`$; capped at `100`). | `29.25 ± 31.55` | `0.0520` | Core DLL signal |
+| 22 | DLL Telemetry | `dll_affected_pids_ratio` | $`\lvert \{\text{pid}(d) : d \in \mathcal{D}_{\text{flag}}\} \rvert / \text{proc\_count}`$. | `0.0137 ± 0.0210` | `0.0163` | Moderate signal |
+| 23 | DLL Telemetry | `dll_high_risk_count` | $`\lvert \{d \in \mathcal{D}_{\text{flag}} : s_{\text{dll}}(d) \ge 50\} \rvert`$. | `2.65 ± 7.07` | `0.0199` | Moderate signal |
+| 24 | Composite | `composite_artifact_density` | $`(\lvert \mathcal{E}_{\text{flag}} \rvert + \lvert \mathcal{D}_{\text{flag}} \rvert) / \text{proc\_count}`$. | `0.095 ± 0.132` | `0.0726` | Top 3 weight |
+| 25 | Composite | `composite_injection_ratio` | $`\lvert \mathcal{P}_{\text{inj}} \rvert / \text{proc\_count}`$. | `0.0017 ± 0.0054` | `0.0134` | Sparse in support |
+| 26 | Composite | `composite_threat_magnitude` | $`\min(1.0,\ 0.4 \cdot \text{proc\_max\_risk\_score}/100 + 0.4 \cdot \text{dll\_max\_score}/100 + 0.2\lvert \mathcal{P}_{\text{inj}} \rvert)`$. | `0.412 ± 0.304` | `0.0835` | Top 2 weight |
+| 27 | Composite | `composite_baseline_conformance` | $`\max(0.0,\ 1.0 - (\text{exe\_baseline\_violation\_count} + \text{dll\_baseline\_violation\_count}) / \max(10,\ \text{proc\_count} + \text{dll\_total\_count}))`$. | `0.9887 ± 0.0171` | `0.0673` | Benign-higher |
+| 28 | Composite | `composite_entropy_index` | $`\min(1.0,\ 0.15 \cdot \text{proc\_high\_risk\_pid\_count} + 0.25\lvert \mathcal{P}_{\text{inj}} \rvert)`$. | `0.343 ± 0.371` | `0.1049` | Highest weight |
 
 ---
 

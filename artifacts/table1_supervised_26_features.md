@@ -38,7 +38,7 @@
 | :-: | :--- | :--- | :--- | :---: |
 | 11 | `file_size` | Integer (bytes; CSV: `{0, 5632}`) | File size in bytes on disk (`os.path.getsize`); `0` if absent or `< 64` bytes. Non-zero in 10 synthetic proxy rows in CSV. | `0.0000` / `0` |
 | 12 | `num_sections` | Integer (CSV: `{0, 3}`) | Count of PE sections (`len(pe.sections)` via `pefile`, or COFF header `NumberOfSections` fallback). Non-zero in 10 CSV rows. | `0.0000` / `0` |
-| 13 | `text_section_entropy` | Float `[0, 8]` (CSV: `{0, 0.1458}`) | Shannon entropy $H = -\sum_{b=0}^{255} p_b \log_2 p_b$ of section `.text` or code (first section if absent; first 4,096 bytes in fallback). Non-zero in 10 CSV rows. | `0.0000` / `0` |
+| 13 | `text_section_entropy` | Float `[0, 8]` (CSV: `{0, 0.1458}`) | Shannon entropy $`H = -\sum_{b=0}^{255} p_b \log_2 p_b`$ of section `.text` or code (first section if absent; first 4,096 bytes in fallback). Non-zero in 10 CSV rows. | `0.0000` / `0` |
 | 14 | `max_section_entropy` | Float `[0, 8]` (CSV: `{0, 7.8034}`) | Maximum Shannon entropy across all parsed PE sections (whole binary in pure-Python fallback). Non-zero in 10 CSV rows. | `0.0000` / `0` |
 | 15 | `has_high_entropy` | Binary `{0, 1}` | `1` if `max_section_entropy > 6.8`; else `0`. Non-zero in 10 CSV rows. | `0.0000` / `0` |
 | 16 | `num_exported_functions` | Integer (CSV: `0`) | Count of exported symbols in `DIRECTORY_ENTRY_EXPORT.symbols`. Constant `0` in training CSV. | `0.0000` / `0` |
