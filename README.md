@@ -10,14 +10,14 @@
 [![Journal](https://img.shields.io/badge/Journal-FSI%3A%20Digital%20Investigation-1D4ED8?style=for-the-badge)](https://www.sciencedirect.com/journal/forensic-science-international-digital-investigation)
 [![Supervised Model](https://img.shields.io/badge/Supervised%20Model-26%20Features-10B981?style=for-the-badge)](#table-1-supervised-dll--module-scoring-model-26-features)
 [![Few-Shot Classifier](https://img.shields.io/badge/Few--Shot%20Model-28%20Features-8B5CF6?style=for-the-badge)](#table-2-few-shot-prototypical-memory-image-classifier-28-features)
-[![Figures & UI](https://img.shields.io/badge/Visuals-8%20Figures%20%E2%80%A2%2010%20Screenshots-F59E0B?style=for-the-badge)](#architectural--methodology-figures)
+[![Figures & UI](https://img.shields.io/badge/Visuals-8%20Figures%20%E2%80%A2%2010%20Screenshots%20%E2%80%A2%2026%20Scan%20Results-F59E0B?style=for-the-badge)](#architectural--methodology-figures)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
 
 > **Author:** Nouman Ilyas ([GitHub @anonveni98](https://github.com/anonveni98))  
 > **Institution:** School of Electrical Engineering & Computer Science (SEECS), National University of Sciences and Technology (NUST), Islamabad, Pakistan  
 > **Artifact Repository:** [https://github.com/anonveni98/AVDHD-Journal-Artifacts](https://github.com/anonveni98/AVDHD-Journal-Artifacts)
 
-[Artifact Index](#artifact-index--citable-links) • [Table 1 (26 Features)](#table-1-supervised-dll--module-scoring-model-26-features) • [Table 2 (28 Features)](#table-2-few-shot-prototypical-memory-image-classifier-28-features) • [Listing 1](#listing-1-baseline-loading-and-dll-mode-pre-filter) • [Support Set](#few-shot-reference-support-set-n--20) • [Figures](#architectural--methodology-figures) • [Screenshots](#system-screenshots) • [Video Demo](#demonstration-video)
+[Artifact Index](#artifact-index--citable-links) • [Table 1 (26 Features)](#table-1-supervised-dll--module-scoring-model-26-features) • [Table 2 (28 Features)](#table-2-few-shot-prototypical-memory-image-classifier-28-features) • [Listing 1](#listing-1-baseline-loading-and-dll-mode-pre-filter) • [Support Set](#few-shot-reference-support-set-n--20) • [Figures](#architectural--methodology-figures) • [Screenshots](#system-screenshots) • [Scan Results](#scan-result-screenshots) • [Video Demo](#demonstration-video)
 
 </div>
 
@@ -50,6 +50,7 @@ Use the direct links below when citing specific tables, specifications, figures,
 | **Support Set Listing** | 20-image reference support set (10 Benign vs. 10 Malicious) | [`artifacts/support_set_20_images.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/support_set_20_images.md) |
 | **Architectural Figures** | 8 high-resolution PNG diagrams (`Fig. 1` – `Fig. 8`) | [`figures/`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/tree/main/figures) |
 | **System Screenshots** | 10 high-resolution Web GUI, Report & CLI captures | [`screenshots/`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/tree/main/screenshots) |
+| **Scan Result Screenshots** | 26 curated DLL, EXE, ML, Few-Shot, VirusTotal & HTML-report captures with source listing | [`screenshots/scan_results/`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/tree/main/screenshots/scan_results) • [`README.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/screenshots/scan_results/README.md) |
 | **Video Walkthrough** | Tool demonstration video *(coming soon)* | [`demo/`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/tree/main/demo) |
 
 ---
@@ -283,6 +284,68 @@ All screenshots are stored in [`screenshots/`](https://github.com/anonveni98/AVD
 | :---: |
 | ![CLI Scan](screenshots/10_cli_terminal_scan.png) |
 | *Menu-driven CLI displaying baseline EXE violations (`WannaCry.EXE`, `@WanaDecryptor`) and `PAGE_EXECUTE_READWRITE` injections.* |
+
+---
+
+## Scan Result Screenshots
+
+All 26 curated scan-result screenshots are stored in [`screenshots/scan_results/`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/tree/main/screenshots/scan_results). The complete source-path listing is also available in [`screenshots/scan_results/README.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/screenshots/scan_results/README.md). These captures cover dashboard/baseline configuration, DLL, EXE and ML scan results, Few-Shot verdicts, VirusTotal threat-intelligence views, and rendered HTML report pages. Existing files in [`screenshots/`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/tree/main/screenshots) and [`figures/`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/tree/main/figures) are unchanged.
+
+| # | File | Short caption | Scan type | Source path |
+| :---: | :--- | :--- | :---: | :--- |
+| 1 | [`01_dashboard_baselines.png`](screenshots/scan_results/01_dashboard_baselines.png) | Database Manager & Baselines page showing the active DLL, EXE, COM, and MEGA SQLite baseline catalogs and the custom database builder. | Config | `AVDHD_MemScan_SS/10-Light/1_Overview/Screenshot from 2026-11-16 11-30-28.png` |
+| 2 | [`02_scan_config_ml.png`](screenshots/scan_results/02_scan_config_ml.png) | Light-mode ML Scoring scan configuration for memory-image ML scans and bulk artifact scoring. | ML / Config | `AVDHD_MemScan_SS/10-Light/1_Overview/Screenshot from 2026-11-16 11-30-51.png` |
+| 3 | [`03_scan_config_fewshot.png`](screenshots/scan_results/03_scan_config_fewshot.png) | Few-Shot Learning query configuration with the 10-benign / 10-malicious support-set controls and LOOCV option. | FewShot / Config | `AVDHD_MemScan_SS/10-Light/1_Overview/Screenshot from 2026-11-16 11-30-59.png` |
+| 4 | [`04_dll_wannacry_results.png`](screenshots/scan_results/04_dll_wannacry_results.png) | WannaCry DLL scan results: 1,720 of 1,948 modules pre-filtered; 10 suspicious DLLs, including six Tor libraries at PID 2092 (score 5) and four score-3 path anomalies. | DLL (CLI) | `AVDHD_MemScan_SS/1_DLL/2_WannaCry/New/Screenshot_2026-09-09_14-07-40.png` |
+| 5 | [`05_dll_notchitup_results.png`](screenshots/scan_results/05_dll_notchitup_results.png) | Challenge-NotchItUp DLL scan results: 2,261 modules pre-filtered and 5 suspicious DLLs scored 3–4 with detection reasons. | DLL (CLI) | `AVDHD_MemScan_SS/1_DLL/5_NotchItUp/Screenshot_2026-09-09_19-46-13.png` |
+| 6 | [`06_dll_atomicredteam_extraction.png`](screenshots/scan_results/06_dll_atomicredteam_extraction.png) | Atomic Red Team DLL-mode extraction table highlighting `T1055.001.dll` (score 10), `FileSyncFALWB.dll` and `libssl-1_1.dll` (score 4), with a completed run log. | DLL | `AVDHD_MemScan_SS/10-Light/3_DLL/AtomicRedTeam/Screenshot from 2026-11-16 12-09-33.png` |
+| 7 | [`07_dll_wannacry_report.png`](screenshots/scan_results/07_dll_wannacry_report.png) | WannaCry DLL Hijacking & ML Threat HTML report: 1,948 DLLs evaluated, 10 hijacking candidates (six Tor DLLs at PID 2092, score 5%), and 6 extracted binaries. | DLL / HTML Report | `AVDHD_MemScan_SS/1_DLL/2_WannaCry/New/Screenshot_2026-09-09_14-08-34.png` |
+| 8 | [`08_exe_wannacry_extraction.png`](screenshots/scan_results/08_exe_wannacry_extraction.png) | WannaCry EXE-mode extraction table: `WannaCry.EXE` and two `@WanaDecryptor` processes (score 3), plus `INJECTED (99)` markers for `explorer.exe`, `SearchFilterHo`, and `svchost.exe`. | EXE | `AVDHD_MemScan_SS/10-Light/4_Exe/WannaCry/Screenshot from 2026-11-16 11-42-37.png` |
+| 9 | [`09_exe_darkhydrus_results.png`](screenshots/scan_results/09_exe_darkhydrus_results.png) | DarkHydrus EXE-mode results: three `DarkHydrusImpl` processes (PIDs 5700, 1280, and 5476), each scored 3; extraction completes with an HTML report path. | EXE | `AVDHD_MemScan_SS/6_TheZoo/DarkHydrus/New/Screenshot from 2026-11-11 14-29-25.png` |
+| 10 | [`10_exe_masonrat_malfind.png`](screenshots/scan_results/10_exe_masonrat_malfind.png) | MasonRAT EXE-mode CLI scan: PID 6572 `7zFM.exe` marked `INJECTED (99)` with 4 VAD regions and 4 `PAGE_EXECUTE_READWRITE` malfind regions; scan completes in 889.73 s. | EXE (CLI) | `AVDHD_MemScan_SS/2_EXE/8_MasonRAT/Screenshot from 2026-09-18 09-53-06.png` |
+| 11 | [`11_ml_wannacry_stream.png`](screenshots/scan_results/11_ml_wannacry_stream.png) | WannaCry ML memory-scan stream: 1,948 DLLs scored; high-risk hits include `LIBEAY32.dll` (100%) at PID 2092 plus `SSLEAY32.dll` and `zlib1.dll` (70%), with an HTML report saved. | ML | `AVDHD_MemScan_SS/10-Light/2_ML Verdict/WannaCry/Screenshot from 2026-12-09 13-32-18.png` |
+| 12 | [`12_ml_wannacry_verdicts.png`](screenshots/scan_results/12_ml_wannacry_verdicts.png) | WannaCry ML verdict and extraction table: flagged DLLs scored 70–100% (`LIBEAY32.dll` at 100%) and carved from memory in the completed extraction log. | ML | `AVDHD_MemScan_SS/10-Light/2_ML Verdict/WannaCry/Screenshot from 2026-12-09 14-31-59.png` |
+| 13 | [`13_ml_darkhydrus_verdicts.png`](screenshots/scan_results/13_ml_darkhydrus_verdicts.png) | DarkHydrus ML session extraction table: flagged modules such as `msedge.dll`, `msedge_elf.dll`, and `TaskFlowUI.dll` scored 70–75%, with completed extraction log. | ML | `AVDHD_MemScan_SS/10-Light/2_ML Verdict/DarkHydrus/Screenshot from 2026-12-09 15-03-51.png` |
+| 14 | [`14_ml_masonrat_verdicts.png`](screenshots/scan_results/14_ml_masonrat_verdicts.png) | MasonRAT ML verdict and extraction table: flagged modules (`LIBEAY32.dll`, `VCRUNTIME140.dll`, `msedge.dll`, and others) scored 75%, with completed extraction log. | ML | `AVDHD_MemScan_SS/10-Light/2_ML Verdict/MasonRat/Screenshot from 2026-12-09 14-58-15.png` |
+| 15 | [`15_fewshot_wannacry_verdict.png`](screenshots/scan_results/15_fewshot_wannacry_verdict.png) | WannaCry Few-Shot verdict: **MALICIOUS (68.46%, ELEVATED)**; distances benign 2.0208 vs. malicious 1.0908; nearest exemplar `wannacry.raw` (100% similarity). | FewShot | `AVDHD_MemScan_SS/10-Light/4_FewShot/WannaCry/Screenshot from 2026-12-09 15-06-52.png` |
+| 16 | [`16_fewshot_darkhydrus_verdict.png`](screenshots/scan_results/16_fewshot_darkhydrus_verdict.png) | DarkHydrus Few-Shot verdict: **MALICIOUS (54.28%, ELEVATED)**; distances benign 0.8008 vs. malicious 0.5946; nearest exemplar `DarkHydrus.dmp` (100% similarity). | FewShot | `AVDHD_MemScan_SS/10-Light/4_FewShot/DarkHydrus/Screenshot from 2026-11-16 17-20-45.png` |
+| 17 | [`17_fewshot_masonrat_verdict.png`](screenshots/scan_results/17_fewshot_masonrat_verdict.png) | MasonRAT Few-Shot verdict: **MALICIOUS (66.33%, ELEVATED)**; distances benign 1.9396 vs. malicious 1.1261; `7zFM.exe` (PID 6572) flagged 100% with a malfind RWX region. | FewShot | `AVDHD_MemScan_SS/10-Light/4_FewShot/MasonRat/Screenshot from 2026-11-16 17-18-57.png` |
+| 18 | [`18_fewshot_w10art_verdict.png`](screenshots/scan_results/18_fewshot_w10art_verdict.png) | W10 ART Few-Shot verdict: **MALICIOUS (66.05%, ELEVATED)**; evidence includes the `T1543.003` `AtomicService.exe` artifact and `T1055.001.dll` injection victim `notepad.exe`. | FewShot | `AVDHD_MemScan_SS/10-Light/4_FewShot/W10ART/Screenshot from 2026-11-16 11-39-20.png` |
+| 19 | [`19_fewshot_support_set.png`](screenshots/scan_results/19_fewshot_support_set.png) | Few-Shot Reference Support Set modal: 20 reference dumps (10 benign and 10 malicious) used to build the Fisher-weighted class prototypes. | FewShot | `AVDHD_MemScan_SS/10-Light/1_Overview/Screenshot from 2026-11-16 11-31-11.png` |
+| 20 | [`20_vt_wannacry_results.png`](screenshots/scan_results/20_vt_wannacry_results.png) | WannaCry VirusTotal stream: `WannaCry.EXE` flagged by 64 engines and `@WanaDecryptor` by 47, alongside clean entries; VT HTML report saved. | VT | `AVDHD_MemScan_SS/10-Light/4_Exe/WannaCry/Screenshot from 2026-11-16 11-45-30.png` |
+| 21 | [`21_vt_darkhydrus_results.png`](screenshots/scan_results/21_vt_darkhydrus_results.png) | DarkHydrus VirusTotal stream: all three extracted `DarkHydrusImplant.exe` image views share SHA-256 `bb7b1452…` and report 44 malicious detections; VT HTML report saved. | VT | `AVDHD_MemScan_SS/6_TheZoo/DarkHydrus/New/Screenshot from 2026-11-11 14-30-02.png` |
+| 22 | [`22_vt_masonrat_cli.png`](screenshots/scan_results/22_vt_masonrat_cli.png) | MasonRAT VirusTotal CLI table for the extracted `7zFM.exe` memory region: 41 malicious and 31 undetected across 72 engines, with flagged vendors and VT HTML report path. | VT (CLI) | `AVDHD_MemScan_SS/2_EXE/8_MasonRAT/Screenshot from 2026-09-18 09-53-23.png` |
+| 23 | [`23_vt_atomicredteam_results.png`](screenshots/scan_results/23_vt_atomicredteam_results.png) | Atomic Red Team VirusTotal stream: `T1055.001.dll.img` flagged by 8 engines, `T1055.001.dll.dat` by 4, `FileSyncFALWB.dll` by 1, and `libssl-1_1.dll` clean; VT HTML report saved. | VT | `AVDHD_MemScan_SS/10-Light/3_DLL/AtomicRedTeam/Screenshot from 2026-11-16 12-10-09.png` |
+| 24 | [`24_report_pikabot_exe.png`](screenshots/scan_results/24_report_pikabot_exe.png) | PikaBot EXE HTML forensic report page: 6 total analyzed, 6 suspicious anomalies, 4 malfind injections, and 2 dumped artifacts, with baseline and malfind tables. | HTML Report | `AVDHD_MemScan_SS/5_MalwareBazaar/PikaBot/Screenshot from 2026-09-24 11-03-35.png` |
+| 25 | [`25_report_formbook_exe.png`](screenshots/scan_results/25_report_formbook_exe.png) | FormBook/DarkMe EXE HTML forensic report page: 10 total analyzed, 10 suspicious anomalies, and 9 malfind injections, with `PAGE_EXECUTE_READWRITE` regions and hex dumps. | HTML Report | `AVDHD_MemScan_SS/5_MalwareBazaar/FormBook_DARKMe/Screenshot from 2026-10-07 13-54-48.png` |
+| 26 | [`26_report_njrat_dll.png`](screenshots/scan_results/26_report_njrat_dll.png) | njRAT DLL HTML report page: dumped memory PE artifacts table listing `ImageSectionObject` DLL dumps with SHA-256 hashes. | HTML Report | `AVDHD_MemScan_SS/6_TheZoo/njRAT/Screenshot from 2026-10-14 13-07-02.png` |
+
+### Key Previews
+
+| **WannaCry DLL Scan Results** | **WannaCry DLL Hijacking HTML Report** |
+| :---: | :---: |
+| ![WannaCry DLL Results](screenshots/scan_results/04_dll_wannacry_results.png) | ![WannaCry DLL Report](screenshots/scan_results/07_dll_wannacry_report.png) |
+| *10 suspicious DLLs flagged from 1,948 module instances; six Tor DLLs at PID 2092 score 5.* | *Full HTML report: 1,948 DLLs evaluated, 10 hijacking candidates, and 6 extracted binaries.* |
+
+| **WannaCry EXE Extraction** | **DarkHydrus EXE Detection** |
+| :---: | :---: |
+| ![WannaCry EXE Extraction](screenshots/scan_results/08_exe_wannacry_extraction.png) | ![DarkHydrus EXE Results](screenshots/scan_results/09_exe_darkhydrus_results.png) |
+| *WannaCry.EXE and @WanaDecryptor flagged at score 3, with three INJECTED (99) processes.* | *Three DarkHydrusImpl processes each scored 3, with a completed EXE report path.* |
+
+| **WannaCry ML Scoring Stream** | **MasonRAT Few-Shot Verdict** |
+| :---: | :---: |
+| ![WannaCry ML Stream](screenshots/scan_results/11_ml_wannacry_stream.png) | ![MasonRAT Few-Shot Verdict](screenshots/scan_results/17_fewshot_masonrat_verdict.png) |
+| *1,948 DLLs scored; LIBEAY32.dll reaches 100% and SSLEAY32.dll / zlib1.dll score 70%.* | *MALICIOUS (66.33%) with 7zFM.exe flagged for a malfind RWX region.* |
+
+| **WannaCry VirusTotal Results** | **DarkHydrus VirusTotal Results** |
+| :---: | :---: |
+| ![WannaCry VT Results](screenshots/scan_results/20_vt_wannacry_results.png) | ![DarkHydrus VT Results](screenshots/scan_results/21_vt_darkhydrus_results.png) |
+| *WannaCry.EXE gets 64 detections and @WanaDecryptor 47 in the VT threat stream.* | *All three DarkHydrusImplant.exe image views report 44 detections.* |
+
+| **PikaBot EXE HTML Report** | **njRAT DLL HTML Report** |
+| :---: | :---: |
+| ![PikaBot EXE Report](screenshots/scan_results/24_report_pikabot_exe.png) | ![njRAT DLL Report](screenshots/scan_results/26_report_njrat_dll.png) |
+| *6 anomalies and 4 malfind injections with hex dumps and status badges.* | *Dumped memory PE artifacts with ImageSectionObject views and SHA-256 hashes.* |
 
 ---
 
