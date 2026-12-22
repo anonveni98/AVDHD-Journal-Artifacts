@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVDHD Anomalous Executable & Process Memory Report - Forensic Analysis Report</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --card-border: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+            --accent-red: #ef4444;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.875rem;
+            color: var(--accent-blue);
+        }
+        .timestamp {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .metric-card .title {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .metric-card .value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        .value.red { color: var(--accent-red); }
+        .value.green { color: var(--accent-green); }
+        .value.yellow { color: var(--accent-yellow); }
+        .value.blue { color: var(--accent-blue); }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            margin-bottom: 2rem;
+        }
+        th, td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+        th {
+            background-color: #1a2332;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-red { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+        .badge-yellow { background: rgba(234, 179, 8, 0.2); color: var(--accent-yellow); }
+        .badge-green { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+        .code-snippet {
+            font-family: 'Courier New', monospace;
+            background: #090d16;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            color: #38bdf8;
+            max-width: 400px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>AVDHD Anomalous Executable & Process Memory Report</h1>
+            <div class="timestamp">AVDHD Forensic Report &bull; Generated: 2026-10-07 13:51:44</div>
+        </div>
+    </div>
+
+    <div class="metrics-grid">
+        
+        <div class="metric-card">
+            <div class="title">Total Analyzed</div>
+            <div class="value blue">10</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Suspicious Anomalies</div>
+            <div class="value red">10</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Memory Injections (Malfind)</div>
+            <div class="value red">9</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Dumped Artifacts</div>
+            <div class="value yellow">2</div>
+        </div>
+        
+    </div>
+
+    
+    <div class="section-title">🔍 Baseline Executable Anomalies</div>
+    <table>
+        <thead>
+            <tr>
+                <th>PID</th>
+                <th>Process Name</th>
+                <th>Executable Path</th>
+                <th>Risk Score</th>
+                <th>Status</th>
+                <th>Detection Reasons</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><b>5172</b></td>
+                <td><code class="code-snippet">WINDBVER.EXE</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (WINDBVER.EXE) not found in baseline database</td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+
+    
+    <div class="section-title">⚠️ Memory Injection & Hollowing Findings (windows.malfind)</div>
+    <table>
+        <thead>
+            <tr>
+                <th>PID</th>
+                <th>Process Name</th>
+                <th>VAD Start - End</th>
+                <th>Protection</th>
+                <th>Tag</th>
+                <th>Injected Code Hex / Disassembly</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><b>2736</b></td>
+                <td><code>MsMpEng.exe</code></td>
+                <td>1836331499520 - 1836331507711</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>2736</b></td>
+                <td><code>MsMpEng.exe</code></td>
+                <td>1836332089344 - 1836332101631</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">41 63 74 78 20 00 00 00 01 00 00 00 40 20 00 00 94 00 00 00 00 00 00 00 20 00 00 00 00 00 00 00 14 00 00 00 01 00 00 00 04 00 00 00 34 00 00 00 34 01 00 00 01 00 00 00 00 00 00 00 00 00 00 00</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>2736</b></td>
+                <td><code>MsMpEng.exe</code></td>
+                <td>1836332154880 - 1836332158975</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">3b 3a 05 27 0c ff 30 6f 02 1a 27 0c ff 21 4e 61 76 69 67 ea 14 4b 37 0c 31 61 72 72 6f 77 2c 20 54 61 62 2c 20 37 0c f0 6e 56 03 20 30 24 60 03 00 81 47 0c f7 54 6f 67 67 6c 65 27 0c 0f 32 43</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>2736</b></td>
+                <td><code>MsMpEng.exe</code></td>
+                <td>1836332548096 - 1836332556287</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">e8 0a aa 45 54 02 00 00 00 70 e4 48 54 02 00 00 c0 0a aa 45 54 02 00 00 00 00 00 00 00 00 00 00 00 00 a9 00 a3 00 01 00 35 14 17 39 0c 04 60 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>4108</b></td>
+                <td><code>powershell.exe</code></td>
+                <td>1964093145088 - 1964093173759</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">00 00 00 00 00 00 00 00 80 79 78 65 c9 01 00 00 80 79 78 65 c9 01 00 00 00 00 78 65 c9 01 00 00 b0 0d 13 4d c9 01 00 00 00 10 13 4d c9 01 00 00 00 70 13 4d c9 01 00 00 01 00 00 00 00 00 00 00</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>1148</b></td>
+                <td><code>smartscreen.ex</code></td>
+                <td>2749466279936 - 2749466411007</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">48 89 54 24 10 48 89 4c 24 08 4c 89 44 24 18 4c 89 4c 24 20 48 8b 41 28 48 8b 48 08 48 8b 51 50 48 83 e2 f8 48 8b ca 48 b8 60 00 f6 28 80 02 00 00 48 2b c8 48 81 f9 70 0f 00 00 76 09 48 c7 c1</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>1148</b></td>
+                <td><code>smartscreen.ex</code></td>
+                <td>2749471522816 - 2749471932415</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">e9 fb 07 07 00 00 00 00 00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>1752</b></td>
+                <td><code>sppsvc.exe</code></td>
+                <td>2632937504768 - 2632937570303</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READ</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">10 65 db 8a 92 7d 00 00 36 00 00 00 00 00 00 00 48 8d 15 f9 ff ff ff 48 8b 0c 24 48 89 54 24 10 55 53 56 57 41 54 41 55 41 56 41 57 48 8d ac 24 f8 fc ff ff 48 81 ec 08 04 00 00 48 8b 41 2c 45</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>552</b></td>
+                <td><code>SppExtComObj.E</code></td>
+                <td>1554868994048 - 1554869059583</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READ</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</div></td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+
+    
+
+    
+    <div class="section-title">📦 Dumped Artifacts & Binaries</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Artifact Name</th>
+                <th>Original Path</th>
+                <th>Dump Filename</th>
+                <th>SHA256 Hash</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><code>file.0xcb0958c60830.0xcb095602f270.ImageSectionObject.WINDBVER.EXE.img</code></td>
+                <td>results/EXE/Scan_EXE_20261007_134734/extracted_exes/file.0xcb0958c60830.0xcb095602f270.ImageSectionObject.WINDBVER.EXE.img</td>
+                <td><b>file.0xcb0958c60830.0xcb095602f270.ImageSectionObject.WINDBVER.EXE.img</b></td>
+                <td><code class="code-snippet">cdb8fabe7526e6f16bd3d8252396a6417fe05770380bfbaa2d190ff954ff82e7</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xcb0958c60830.0xcb09589220d0.DataSectionObject.WINDBVER.EXE.dat</code></td>
+                <td>results/EXE/Scan_EXE_20261007_134734/extracted_exes/file.0xcb0958c60830.0xcb09589220d0.DataSectionObject.WINDBVER.EXE.dat</td>
+                <td><b>file.0xcb0958c60830.0xcb09589220d0.DataSectionObject.WINDBVER.EXE.dat</b></td>
+                <td><code class="code-snippet">81c2d1b002966b3a70dd885ca582ebfd8dea6da003691377321e4ac352ad072e</code></td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+</body>
+</html>

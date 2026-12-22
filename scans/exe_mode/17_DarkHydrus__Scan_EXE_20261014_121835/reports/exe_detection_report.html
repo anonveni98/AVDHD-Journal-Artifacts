@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVDHD Anomalous Executable & Process Memory Report - Forensic Analysis Report</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --card-border: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+            --accent-red: #ef4444;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.875rem;
+            color: var(--accent-blue);
+        }
+        .timestamp {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .metric-card .title {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .metric-card .value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        .value.red { color: var(--accent-red); }
+        .value.green { color: var(--accent-green); }
+        .value.yellow { color: var(--accent-yellow); }
+        .value.blue { color: var(--accent-blue); }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            margin-bottom: 2rem;
+        }
+        th, td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+        th {
+            background-color: #1a2332;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-red { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+        .badge-yellow { background: rgba(234, 179, 8, 0.2); color: var(--accent-yellow); }
+        .badge-green { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+        .code-snippet {
+            font-family: 'Courier New', monospace;
+            background: #090d16;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            color: #38bdf8;
+            max-width: 400px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>AVDHD Anomalous Executable & Process Memory Report</h1>
+            <div class="timestamp">AVDHD Forensic Report &bull; Generated: 2026-10-14 12:21:45</div>
+        </div>
+    </div>
+
+    <div class="metrics-grid">
+        
+        <div class="metric-card">
+            <div class="title">Total Analyzed</div>
+            <div class="value blue">3</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Suspicious Anomalies</div>
+            <div class="value red">3</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Memory Injections (Malfind)</div>
+            <div class="value green">0</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Dumped Artifacts</div>
+            <div class="value yellow">3</div>
+        </div>
+        
+    </div>
+
+    
+    <div class="section-title">🔍 Baseline Executable Anomalies</div>
+    <table>
+        <thead>
+            <tr>
+                <th>PID</th>
+                <th>Process Name</th>
+                <th>Executable Path</th>
+                <th>Risk Score</th>
+                <th>Status</th>
+                <th>Detection Reasons</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><b>5700</b></td>
+                <td><code class="code-snippet">DarkHydrusImpl</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (DarkHydrusImpl) not found in baseline database</td>
+            </tr>
+            
+            <tr>
+                <td><b>1280</b></td>
+                <td><code class="code-snippet">DarkHydrusImpl</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (DarkHydrusImpl) not found in baseline database</td>
+            </tr>
+            
+            <tr>
+                <td><b>5476</b></td>
+                <td><code class="code-snippet">DarkHydrusImpl</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (DarkHydrusImpl) not found in baseline database</td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+
+    
+
+    
+
+    
+    <div class="section-title">📦 Dumped Artifacts & Binaries</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Artifact Name</th>
+                <th>Original Path</th>
+                <th>Dump Filename</th>
+                <th>SHA256 Hash</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><code>file.0xb08b662b7300.0xb08b64c13050.ImageSectionObject.DarkHydrusImplant.exe.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_121835/extracted_exes/file.0xb08b662b7300.0xb08b64c13050.ImageSectionObject.DarkHydrusImplant.exe.img</td>
+                <td><b>file.0xb08b662b7300.0xb08b64c13050.ImageSectionObject.DarkHydrusImplant.exe.img</b></td>
+                <td><code class="code-snippet">bb7b1452bba8c38182341107cb3eea3054e896487c5c492b7ef5a9c1a596b47f</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xb08b662b7300.0xb08b64c13050.ImageSectionObject.DarkHydrusImplant.exe-1.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_121835/extracted_exes/file.0xb08b662b7300.0xb08b64c13050.ImageSectionObject.DarkHydrusImplant.exe-1.img</td>
+                <td><b>file.0xb08b662b7300.0xb08b64c13050.ImageSectionObject.DarkHydrusImplant.exe-1.img</b></td>
+                <td><code class="code-snippet">bb7b1452bba8c38182341107cb3eea3054e896487c5c492b7ef5a9c1a596b47f</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xb08b662b7300.0xb08b64c13050.ImageSectionObject.DarkHydrusImplant.exe-2.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_121835/extracted_exes/file.0xb08b662b7300.0xb08b64c13050.ImageSectionObject.DarkHydrusImplant.exe-2.img</td>
+                <td><b>file.0xb08b662b7300.0xb08b64c13050.ImageSectionObject.DarkHydrusImplant.exe-2.img</b></td>
+                <td><code class="code-snippet">bb7b1452bba8c38182341107cb3eea3054e896487c5c492b7ef5a9c1a596b47f</code></td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+</body>
+</html>

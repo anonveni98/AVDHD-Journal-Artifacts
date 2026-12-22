@@ -1,0 +1,47 @@
+Volatility 3 Framework 2.28.2
+
+PID	Process	Base	Size	Name	Path	LoadCount	LoadTime	File output
+
+5076	notepad.exe	0x7ff70dd60000	0x3a000	notepad.exe	C:\Windows\system32\notepad.exe	-1	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff873490000	0x1f5000	ntdll.dll	C:\Windows\SYSTEM32\ntdll.dll	-1	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff8718d0000	0xbe000	KERNEL32.DLL	C:\Windows\System32\KERNEL32.DLL	-1	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff870e60000	0x2c9000	KERNELBASE.dll	C:\Windows\System32\KERNELBASE.dll	-1	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff8715b0000	0x2b000	GDI32.dll	C:\Windows\System32\GDI32.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff871130000	0x22000	win32u.dll	C:\Windows\System32\win32u.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff871160000	0x10b000	gdi32full.dll	C:\Windows\System32\gdi32full.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff870c10000	0x9d000	msvcp_win.dll	C:\Windows\System32\msvcp_win.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff8713e0000	0x100000	ucrtbase.dll	C:\Windows\System32\ucrtbase.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff872880000	0x1a1000	USER32.dll	C:\Windows\System32\USER32.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff872360000	0x355000	combase.dll	C:\Windows\System32\combase.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff871ae0000	0x12a000	RPCRT4.dll	C:\Windows\System32\RPCRT4.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff871500000	0xad000	shcore.dll	C:\Windows\System32\shcore.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff873220000	0x9e000	msvcrt.dll	C:\Windows\System32\msvcrt.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff8625b0000	0x29a000	COMCTL32.dll	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.1110_none_60b5254171f9507e\COMCTL32.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff8720f0000	0x30000	IMM32.DLL	C:\Windows\System32\IMM32.DLL	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff8722b0000	0xac000	ADVAPI32.dll	C:\Windows\System32\ADVAPI32.dll	-1	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff872120000	0x9b000	sechost.dll	C:\Windows\System32\sechost.dll	-1	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff871320000	0x83000	bcryptPrimitives.dll	C:\Windows\System32\bcryptPrimitives.dll	-1	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff86eab0000	0x12000	kernel.appcore.dll	C:\Windows\SYSTEM32\kernel.appcore.dll	-1	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff86e5d0000	0x9e000	uxtheme.dll	C:\Windows\system32\uxtheme.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff872a30000	0xa9000	clbcatq.dll	C:\Windows\System32\clbcatq.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff867560000	0xf5000	MrmCoreR.dll	C:\Windows\System32\MrmCoreR.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff872ae0000	0x73f000	SHELL32.dll	C:\Windows\System32\SHELL32.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff86ecb0000	0x790000	windows.storage.dll	C:\Windows\SYSTEM32\windows.storage.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff870590000	0x2c000	Wldp.dll	C:\Windows\system32\Wldp.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff8733f0000	0x55000	shlwapi.dll	C:\Windows\System32\shlwapi.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff8716d0000	0x115000	MSCTF.dll	C:\Windows\System32\MSCTF.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff871990000	0xcd000	OLEAUT32.dll	C:\Windows\System32\OLEAUT32.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff85a980000	0xac000	TextShaping.dll	C:\Windows\system32\TextShaping.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff851db0000	0xde000	efswrt.dll	C:\Windows\System32\efswrt.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff869590000	0x1d000	MPR.dll	C:\Windows\System32\MPR.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff86d890000	0x154000	wintypes.dll	C:\Windows\SYSTEM32\wintypes.dll	-1	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff86beb0000	0x201000	twinapi.appcore.dll	C:\Windows\System32\twinapi.appcore.dll	6	2024-05-12 14:57:44.000000 UTC	Disabled
+5076	notepad.exe	0x7ff85c1f0000	0x1d000	T1055.001.dll	C:\AtomicRedTeam\atomics\T1055.001\src\x64\T1055.001.dll	6	2024-05-12 14:57:45.000000 UTC	Disabled
+5076	notepad.exe	0x7ff869570000	0xc000	Secur32.dll	C:\Windows\system32\Secur32.dll	6	2024-05-12 14:57:45.000000 UTC	Disabled
+5076	notepad.exe	0x7ff870aa0000	0x31000	SSPICLI.DLL	C:\Windows\system32\SSPICLI.DLL	6	2024-05-12 14:57:45.000000 UTC	Disabled
+5076	notepad.exe	0x7ff85a910000	0x66000	oleacc.dll	C:\Windows\System32\oleacc.dll	6	2024-05-12 14:58:37.000000 UTC	Disabled
+5076	notepad.exe	0x7ff860130000	0xf9000	textinputframework.dll	C:\Windows\SYSTEM32\textinputframework.dll	6	2024-05-12 14:58:37.000000 UTC	Disabled
+5076	notepad.exe	0x7ff86df60000	0x35e000	CoreUIComponents.dll	C:\Windows\System32\CoreUIComponents.dll	-1	2024-05-12 14:58:37.000000 UTC	Disabled
+5076	notepad.exe	0x7ff86e2c0000	0xf2000	CoreMessaging.dll	C:\Windows\System32\CoreMessaging.dll	-1	2024-05-12 14:58:37.000000 UTC	Disabled
+5076	notepad.exe	0x7ff871a70000	0x6b000	WS2_32.dll	C:\Windows\System32\WS2_32.dll	-1	2024-05-12 14:58:37.000000 UTC	Disabled
+5076	notepad.exe	0x7ff86f8a0000	0x33000	ntmarta.dll	C:\Windows\SYSTEM32\ntmarta.dll	-1	2024-05-12 14:58:37.000000 UTC	Disabled

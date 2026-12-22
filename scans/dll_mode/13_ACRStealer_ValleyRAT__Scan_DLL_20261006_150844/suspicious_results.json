@@ -1,0 +1,612 @@
+{
+    "suspicious_results": [
+        {
+            "pid": 5076,
+            "name": "T1055.001.dll",
+            "path": "C:\\AtomicRedTeam\\atomics\\T1055.001\\src\\x64\\T1055.001.dll",
+            "status": "suspicious (4)",
+            "score": 4,
+            "reasons": [
+                "MODERATE-RISK",
+                "Unknown DLL name (T1055.001.dll) not present in baseline database"
+            ]
+        }
+    ],
+    "all_results": [
+        {
+            "pid": 5076,
+            "name": "ntdll.dll",
+            "path": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "KERNEL32.DLL",
+            "path": "C:\\Windows\\System32\\KERNEL32.DLL",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "KERNELBASE.dll",
+            "path": "C:\\Windows\\System32\\KERNELBASE.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "GDI32.dll",
+            "path": "C:\\Windows\\System32\\GDI32.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "win32u.dll",
+            "path": "C:\\Windows\\System32\\win32u.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "gdi32full.dll",
+            "path": "C:\\Windows\\System32\\gdi32full.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "msvcp_win.dll",
+            "path": "C:\\Windows\\System32\\msvcp_win.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "ucrtbase.dll",
+            "path": "C:\\Windows\\System32\\ucrtbase.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "USER32.dll",
+            "path": "C:\\Windows\\System32\\USER32.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "combase.dll",
+            "path": "C:\\Windows\\System32\\combase.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "RPCRT4.dll",
+            "path": "C:\\Windows\\System32\\RPCRT4.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "shcore.dll",
+            "path": "C:\\Windows\\System32\\shcore.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "msvcrt.dll",
+            "path": "C:\\Windows\\System32\\msvcrt.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "COMCTL32.dll",
+            "path": "C:\\Windows\\WinSxS\\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.1110_none_60b5254171f9507e\\COMCTL32.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "IMM32.DLL",
+            "path": "C:\\Windows\\System32\\IMM32.DLL",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "ADVAPI32.dll",
+            "path": "C:\\Windows\\System32\\ADVAPI32.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "sechost.dll",
+            "path": "C:\\Windows\\System32\\sechost.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "bcryptPrimitives.dll",
+            "path": "C:\\Windows\\System32\\bcryptPrimitives.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "kernel.appcore.dll",
+            "path": "C:\\Windows\\SYSTEM32\\kernel.appcore.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "uxtheme.dll",
+            "path": "C:\\Windows\\system32\\uxtheme.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "clbcatq.dll",
+            "path": "C:\\Windows\\System32\\clbcatq.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "MrmCoreR.dll",
+            "path": "C:\\Windows\\System32\\MrmCoreR.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "SHELL32.dll",
+            "path": "C:\\Windows\\System32\\SHELL32.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "windows.storage.dll",
+            "path": "C:\\Windows\\SYSTEM32\\windows.storage.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "Wldp.dll",
+            "path": "C:\\Windows\\system32\\Wldp.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "shlwapi.dll",
+            "path": "C:\\Windows\\System32\\shlwapi.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "MSCTF.dll",
+            "path": "C:\\Windows\\System32\\MSCTF.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "OLEAUT32.dll",
+            "path": "C:\\Windows\\System32\\OLEAUT32.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "TextShaping.dll",
+            "path": "C:\\Windows\\system32\\TextShaping.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "efswrt.dll",
+            "path": "C:\\Windows\\System32\\efswrt.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "MPR.dll",
+            "path": "C:\\Windows\\System32\\MPR.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "wintypes.dll",
+            "path": "C:\\Windows\\SYSTEM32\\wintypes.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "twinapi.appcore.dll",
+            "path": "C:\\Windows\\System32\\twinapi.appcore.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "Secur32.dll",
+            "path": "C:\\Windows\\system32\\Secur32.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "SSPICLI.DLL",
+            "path": "C:\\Windows\\system32\\SSPICLI.DLL",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "oleacc.dll",
+            "path": "C:\\Windows\\System32\\oleacc.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "textinputframework.dll",
+            "path": "C:\\Windows\\SYSTEM32\\textinputframework.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "CoreUIComponents.dll",
+            "path": "C:\\Windows\\System32\\CoreUIComponents.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "CoreMessaging.dll",
+            "path": "C:\\Windows\\System32\\CoreMessaging.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "WS2_32.dll",
+            "path": "C:\\Windows\\System32\\WS2_32.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "ntmarta.dll",
+            "path": "C:\\Windows\\SYSTEM32\\ntmarta.dll",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Exact baseline match (pre-filtered)"
+            ],
+            "mitre_id": "-",
+            "mitre_technique": "None",
+            "ml_probability": 0.0,
+            "pe_metrics": {}
+        },
+        {
+            "pid": 5076,
+            "name": "notepad.exe",
+            "path": "C:\\Windows\\system32\\notepad.exe",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Not a .dll file (exe/process, out of scope)"
+            ]
+        },
+        {
+            "pid": 5076,
+            "name": "T1055.001.dll",
+            "path": "C:\\AtomicRedTeam\\atomics\\T1055.001\\src\\x64\\T1055.001.dll",
+            "status": "suspicious (4)",
+            "score": 4,
+            "reasons": [
+                "MODERATE-RISK",
+                "Unknown DLL name (T1055.001.dll) not present in baseline database"
+            ]
+        }
+    ]
+}

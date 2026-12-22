@@ -1,0 +1,782 @@
+{
+    "suspicious_results": [],
+    "all_results": [
+        {
+            "pid": 4,
+            "name": "System",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (System)"
+            ]
+        },
+        {
+            "pid": 72,
+            "name": "Registry",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (Registry)"
+            ]
+        },
+        {
+            "pid": 524,
+            "name": "smss.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (smss.exe)"
+            ]
+        },
+        {
+            "pid": 620,
+            "name": "csrss.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (csrss.exe)"
+            ]
+        },
+        {
+            "pid": 696,
+            "name": "wininit.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (wininit.exe)"
+            ]
+        },
+        {
+            "pid": 704,
+            "name": "csrss.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (csrss.exe)"
+            ]
+        },
+        {
+            "pid": 760,
+            "name": "services.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (services.exe)"
+            ]
+        },
+        {
+            "pid": 788,
+            "name": "lsass.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (lsass.exe)"
+            ]
+        },
+        {
+            "pid": 800,
+            "name": "winlogon.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (winlogon.exe)"
+            ]
+        },
+        {
+            "pid": 916,
+            "name": "fontdrvhost.ex",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (fontdrvhost.ex)"
+            ]
+        },
+        {
+            "pid": 924,
+            "name": "fontdrvhost.ex",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (fontdrvhost.ex)"
+            ]
+        },
+        {
+            "pid": 944,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 52,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 816,
+            "name": "dwm.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (dwm.exe)"
+            ]
+        },
+        {
+            "pid": 1076,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1084,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1104,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1132,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1284,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1380,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1528,
+            "name": "MemCompression",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (MemCompression)"
+            ]
+        },
+        {
+            "pid": 1688,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1700,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1800,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1808,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1900,
+            "name": "sihost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (sihost.exe)"
+            ]
+        },
+        {
+            "pid": 1916,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1956,
+            "name": "spoolsv.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (spoolsv.exe)"
+            ]
+        },
+        {
+            "pid": 2012,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 2040,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 2096,
+            "name": "rundll32.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 2148,
+            "name": "taskhostw.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (taskhostw.exe)"
+            ]
+        },
+        {
+            "pid": 2324,
+            "name": "ctfmon.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (ctfmon.exe)"
+            ]
+        },
+        {
+            "pid": 2444,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 2560,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 2672,
+            "name": "VGAuthService.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (VGAuthService.)"
+            ]
+        },
+        {
+            "pid": 2684,
+            "name": "vm3dservice.ex",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (vm3dservice.ex)"
+            ]
+        },
+        {
+            "pid": 2692,
+            "name": "vmtoolsd.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (vmtoolsd.exe)"
+            ]
+        },
+        {
+            "pid": 2700,
+            "name": "MsMpEng.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (MsMpEng.exe)"
+            ]
+        },
+        {
+            "pid": 2908,
+            "name": "vm3dservice.ex",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (vm3dservice.ex)"
+            ]
+        },
+        {
+            "pid": 3148,
+            "name": "userinit.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (userinit.exe)"
+            ]
+        },
+        {
+            "pid": 3176,
+            "name": "explorer.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (explorer.exe)"
+            ]
+        },
+        {
+            "pid": 3228,
+            "name": "dllhost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (dllhost.exe)"
+            ]
+        },
+        {
+            "pid": 3548,
+            "name": "WmiPrvSE.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (WmiPrvSE.exe)"
+            ]
+        },
+        {
+            "pid": 3760,
+            "name": "msdtc.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (msdtc.exe)"
+            ]
+        },
+        {
+            "pid": 3868,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 4116,
+            "name": "StartMenuExper",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (StartMenuExper)"
+            ]
+        },
+        {
+            "pid": 4264,
+            "name": "RuntimeBroker.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (RuntimeBroker.)"
+            ]
+        },
+        {
+            "pid": 4364,
+            "name": "WmiPrvSE.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (WmiPrvSE.exe)"
+            ]
+        },
+        {
+            "pid": 4436,
+            "name": "SearchApp.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 4532,
+            "name": "RuntimeBroker.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (RuntimeBroker.)"
+            ]
+        },
+        {
+            "pid": 1400,
+            "name": "SearchIndexer.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (SearchIndexer.)"
+            ]
+        },
+        {
+            "pid": 4620,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 884,
+            "name": "smartscreen.ex",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (smartscreen.ex)"
+            ]
+        },
+        {
+            "pid": 5048,
+            "name": "SecurityHealth",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 4808,
+            "name": "SecurityHealth",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 3604,
+            "name": "vmtoolsd.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (vmtoolsd.exe)"
+            ]
+        },
+        {
+            "pid": 5364,
+            "name": "RuntimeBroker.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (RuntimeBroker.)"
+            ]
+        },
+        {
+            "pid": 5676,
+            "name": "MicrosoftEdgeU",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 4852,
+            "name": "SgrmBroker.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 5544,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1412,
+            "name": "ShellExperienc",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (ShellExperienc)"
+            ]
+        },
+        {
+            "pid": 2196,
+            "name": "audiodg.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (audiodg.exe)"
+            ]
+        },
+        {
+            "pid": 1828,
+            "name": "RuntimeBroker.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (RuntimeBroker.)"
+            ]
+        },
+        {
+            "pid": 2180,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 2364,
+            "name": "SystemSettings",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 3076,
+            "name": "ApplicationFra",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 5836,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 5256,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 4260,
+            "name": "SearchProtocol",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (SearchProtocol)"
+            ]
+        },
+        {
+            "pid": 5380,
+            "name": "SearchFilterHo",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (SearchFilterHo)"
+            ]
+        },
+        {
+            "pid": 4932,
+            "name": "cmd.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (cmd.exe)"
+            ]
+        },
+        {
+            "pid": 6052,
+            "name": "conhost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (conhost.exe)"
+            ]
+        }
+    ],
+    "plugin_findings": [
+        {
+            "pid": 2700,
+            "process_name": "MsMpEng.exe",
+            "start_vpn": "2769366745088",
+            "end_vpn": "2769367846911",
+            "tag": "VadS",
+            "protection": "PAGE_EXECUTE_READWRITE",
+            "hex_dump": "56 57 53 55 41 54 41 55 48 83 ec 28 48 8b e9 48 8d b1 88 38 00 00 ff e2 48 83 c4 28 41 5d 41 5c 5d 5b 5f 5e c3 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+        },
+        {
+            "pid": 2700,
+            "process_name": "MsMpEng.exe",
+            "start_vpn": "2769363599360",
+            "end_vpn": "2769364647935",
+            "tag": "VadS",
+            "protection": "PAGE_EXECUTE_READWRITE",
+            "hex_dump": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+        },
+        {
+            "pid": 2700,
+            "process_name": "MsMpEng.exe",
+            "start_vpn": "2769364647936",
+            "end_vpn": "2769366745087",
+            "tag": "VadS",
+            "protection": "PAGE_EXECUTE_READWRITE",
+            "hex_dump": "20 00 00 00 e0 ff 1f 00 0c 00 00 00 01 00 07 00 00 42 00 30 00 70 00 60 00 50 00 c0 00 d0 00 00 0c 00 4e 00 0c 00 01 05 48 8b 55 28 48 8b 8d c0 00 00 00 48 8d 54 0a 10 48 89 d7 b9 08 00 1a 00"
+        },
+        {
+            "pid": 884,
+            "process_name": "smartscreen.ex",
+            "start_vpn": "2198407217152",
+            "end_vpn": "2198407348223",
+            "tag": "VadS",
+            "protection": "PAGE_EXECUTE_READWRITE",
+            "hex_dump": "48 89 54 24 10 48 89 4c 24 08 4c 89 44 24 18 4c 89 4c 24 20 48 8b 41 28 48 8b 48 08 48 8b 51 50 48 83 e2 f8 48 8b ca 48 b8 60 00 48 db ff 01 00 00 48 2b c8 48 81 f9 70 0f 00 00 76 09 48 c7 c1"
+        },
+        {
+            "pid": 884,
+            "process_name": "smartscreen.ex",
+            "start_vpn": "2198412394496",
+            "end_vpn": "2198412804095",
+            "tag": "VadS",
+            "protection": "PAGE_EXECUTE_READWRITE",
+            "hex_dump": "e9 fb 07 07 00 00 00 00 00 cc cc cc cc cc cc cc e9 eb 0f 07 00 00 00 00 00 cc cc cc cc cc cc cc e9 db 1f 07 00 00 00 00 00 cc cc cc cc cc cc cc e9 cb 17 07 00 00 00 00 00 cc cc cc cc cc cc cc"
+        }
+    ]
+}

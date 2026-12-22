@@ -1,0 +1,2820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVDHD DLL Hijacking Forensics & ML Threat Report - AVDHD Forensics</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151d30;
+            --card-border: #23304d;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-purple: #a855f7;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+            --accent-red: #ef4444;
+            --accent-critical: #dc2626;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.875rem;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .header .badge-ml {
+            background: linear-gradient(135deg, #0284c7, #7c3aed);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.375rem;
+            letter-spacing: 0.05em;
+        }
+        .timestamp {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .metric-card .title {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .metric-card .value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        .value.red { color: var(--accent-red); }
+        .value.green { color: var(--accent-green); }
+        .value.yellow { color: var(--accent-yellow); }
+        .value.blue { color: var(--accent-cyan); }
+        .value.purple { color: var(--accent-purple); }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            margin-bottom: 2.5rem;
+        }
+        th, td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+        th {
+            background-color: #111a2e;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .badge-critical { background: rgba(220, 38, 38, 0.25); color: #f87171; border: 1px solid #ef4444; }
+        .badge-high { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+        .badge-moderate { background: rgba(234, 179, 8, 0.2); color: var(--accent-yellow); }
+        .badge-low { background: rgba(56, 189, 248, 0.2); color: var(--accent-cyan); }
+        .badge-clean { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+
+        .mitre-tag {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .score-bar-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .score-bar {
+            width: 70px;
+            height: 8px;
+            background: #23304d;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .score-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+        .score-fill.red { background: var(--accent-red); }
+        .score-fill.yellow { background: var(--accent-yellow); }
+        .score-fill.green { background: var(--accent-green); }
+
+        .code-snippet {
+            font-family: 'Courier New', monospace;
+            background: #060911;
+            padding: 0.35rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            color: #38bdf8;
+            word-break: break-all;
+        }
+        ul.reasons-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+        ul.reasons-list li {
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>AVDHD DLL Hijacking Forensics & ML Threat Report <span class="badge-ml">ML Scoring Engine</span></h1>
+            <div class="timestamp">AVDHD Forensics &bull; Multi-Vector Threat Analysis &bull; Generated: 2026-10-21 13:20:59</div>
+        </div>
+    </div>
+
+    <div class="metrics-grid">
+        
+        <div class="metric-card">
+            <div class="title">Total DLLs Evaluated</div>
+            <div class="value blue">3,092</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Hijacking Candidates</div>
+            <div class="value red">29</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Critical Risk Detections</div>
+            <div class="value green">0</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Side-Loading (T1574.002)</div>
+            <div class="value green">0</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Extracted Binaries</div>
+            <div class="value blue">123</div>
+        </div>
+        
+    </div>
+
+    
+    <div class="section-title">🚨 Detected DLL Hijacking & Side-Loading Candidates</div>
+    <table>
+        <thead>
+            <tr>
+                <th>PID</th>
+                <th>Target DLL</th>
+                <th>Loaded Path</th>
+                <th>ML Threat Score</th>
+                <th>MITRE ATT&CK</th>
+                <th>Risk Level</th>
+                <th>Forensic & ML Detection Drivers</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">wuuhext.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wuuhext.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\UUS\Packages\Preview\AMD64\wuuhext.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">wuuhdrv.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wuuhdrv.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wuuhdrv.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">wuauengcore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wuauengcore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wuauengcore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">uusbrain.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\uus\packages\preview\AMD64\uusbrain.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (uusbrain.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3324</b></td>
+                <td><code class="code-snippet">UpdatePolicyCore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\UpdatePolicyCore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (UpdatePolicyCore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3324</b></td>
+                <td><code class="code-snippet">uusbrain.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\uus\packages\preview\AMD64\uusbrain.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (uusbrain.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">wuuhosdeployment.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wuuhosdeployment.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\UUS\Packages\Preview\AMD64\wuuhosdeployment.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3324</b></td>
+                <td><code class="code-snippet">WaasMedicSvcImpl.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\uus\AMD64\WaasMedicSvcImpl.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (WaasMedicSvcImpl.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">wuapicore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wuapicore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wuapicore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1200</b></td>
+                <td><code class="code-snippet">WindowsInternal.ShellUI.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\ShellComponents\WindowsInternal.ShellUI.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (WindowsInternal.ShellUI.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">StoreWUAuthCore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\StoreWUAuthCore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (StoreWUAuthCore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1200</b></td>
+                <td><code class="code-snippet">WindowsInternal.ComposableShell.DesktopHosting.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\ShellComponents\WindowsInternal.ComposableShell.DesktopHosting.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\ShellComponents\WindowsInternal.ComposableShell.DesktopHosting.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3324</b></td>
+                <td><code class="code-snippet">uusbrain.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\uus\AMD64\uusbrain.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (uusbrain.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">UsoSvcImpl.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\uus\packages\preview\AMD64\UsoSvcImpl.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (UsoSvcImpl.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1936</b></td>
+                <td><code class="code-snippet">wupscore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wupscore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wupscore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">UpdatePolicyCore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\UpdatePolicyCore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (UpdatePolicyCore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1936</b></td>
+                <td><code class="code-snippet">wuapicore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wuapicore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wuapicore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">wupscore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wupscore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wupscore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1936</b></td>
+                <td><code class="code-snippet">uusbrain.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\uus\packages\preview\AMD64\uusbrain.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (uusbrain.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>732</b></td>
+                <td><code class="code-snippet">UpdateDeploy.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\UpdateDeploy.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (UpdateDeploy.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3836</b></td>
+                <td><code class="code-snippet">UpdatePolicyCore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\UpdatePolicyCore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (UpdatePolicyCore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3836</b></td>
+                <td><code class="code-snippet">wuapicore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wuapicore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wuapicore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3044</b></td>
+                <td><code class="code-snippet">wupscore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wupscore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wupscore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3044</b></td>
+                <td><code class="code-snippet">wuapicore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wuapicore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wuapicore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3836</b></td>
+                <td><code class="code-snippet">uusbrain.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\uus\packages\preview\AMD64\uusbrain.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (uusbrain.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3044</b></td>
+                <td><code class="code-snippet">uusbrain.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\uus\packages\preview\AMD64\uusbrain.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (uusbrain.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1044</b></td>
+                <td><code class="code-snippet">wupscore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wupscore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wupscore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1044</b></td>
+                <td><code class="code-snippet">wuapicore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\Packages\Preview\AMD64\wuapicore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wuapicore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1044</b></td>
+                <td><code class="code-snippet">uusbrain.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\uus\packages\preview\AMD64\uusbrain.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (uusbrain.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+
+    
+    <div class="section-title">📦 Dumped Memory PE Artifacts & Structural Analysis</div>
+    <table>
+        <thead>
+            <tr>
+                <th>DLL Name</th>
+                <th>Extracted Memory Section</th>
+                <th>Dump Filename</th>
+                <th>SHA256 Hash</th>
+                <th>VirusTotal / Sandbox</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><code>wuuhext.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a6061f0.0xa7872991d320.ImageSectionObject.wuuhext.dll.img</b></td>
+                <td><code class="code-snippet">d33619f9a53d52a2adee2a1bc03de3c78f692aaf79b09caf1208fa212cc9e0db</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuuhdrv.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a607190.0xa78729466cf0.ImageSectionObject.wuuhdrv.dll.img</b></td>
+                <td><code class="code-snippet">1e9d39473d964e60237e8308bf5a43723f6c5240769ed06bc6baba9cc3fc7ea0</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuauengcore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a6045d0.0xa78729a73010.ImageSectionObject.wuauengcore.dll.img</b></td>
+                <td><code class="code-snippet">c7e802dbdaf28b16a5225f7a460e6e1979b90ad7596e42a5be7b7ed5124c890c</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-4.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-2.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-3.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-5.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-6.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdatePolicyCore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a1200.0xa787296b8b20.ImageSectionObject.updatepolicycore.dll-1.img</b></td>
+                <td><code class="code-snippet">9d3fe9434b917c3296515b37952fc32892b42641d29936263344999e64efaf25</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdatePolicyCore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a1200.0xa787296b8b20.ImageSectionObject.updatepolicycore.dll.img</b></td>
+                <td><code class="code-snippet">9d3fe9434b917c3296515b37952fc32892b42641d29936263344999e64efaf25</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdatePolicyCore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a1200.0xa787296b8b20.ImageSectionObject.updatepolicycore.dll-2.img</b></td>
+                <td><code class="code-snippet">9d3fe9434b917c3296515b37952fc32892b42641d29936263344999e64efaf25</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-4.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-2.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-3.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-5.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-6.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuuhosdeployment.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a60ab60.0xa78729b71b20.ImageSectionObject.wuuhosdeployment.dll.img</b></td>
+                <td><code class="code-snippet">ed9bbad31a627f5f635da4a1a9925ebaf4c3c1c2e2d06bf922878765d9c4e626</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>WaasMedicSvcImpl.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ce4760.0xa78729e07980.ImageSectionObject.WaaSMedicSvcImpl.dll.img</b></td>
+                <td><code class="code-snippet">eead245c797a6b344e6d6010c5c484fbc7c80ca7dab9c46a8352e6bf37513e41</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-3.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-4.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-1.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-2.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>WindowsInternal.ShellUI.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a629c40.0xa7872a1342d0.ImageSectionObject.WindowsInternal.ShellUI.dll.img</b></td>
+                <td><code class="code-snippet">67282a37c659eb9c9f8494f0fc8946f623b888ea1e4b947fa93c4ae2bbc7e819</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>StoreWUAuthCore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78727e02ee0.0xa7872aacaa90.ImageSectionObject.storewuauthcore.dll.img</b></td>
+                <td><code class="code-snippet">1c8a47e70909ffcf6f5a746a60dfe561641be458b0e5c70e6ace4764a8b1c553</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>WindowsInternal.ComposableShell.DesktopHosting.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a629ab0.0xa7872a237b20.ImageSectionObject.WindowsInternal.ComposableShell.DesktopHosting.dll.img</b></td>
+                <td><code class="code-snippet">66dd7b7bf14b98510779f28fc212aeba46d80fd9a3078d78e9798850acb0884e</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-4.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-2.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-3.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-5.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-6.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UsoSvcImpl.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a022580.0xa78729b7d010.ImageSectionObject.UsoSvcImpl.dll.img</b></td>
+                <td><code class="code-snippet">57b395d5afb33facef7c8df2b487d7235f2c29f70bcf39ebb9e0012d6589d35f</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-1.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-2.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-3.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdatePolicyCore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a1200.0xa787296b8b20.ImageSectionObject.updatepolicycore.dll-1.img</b></td>
+                <td><code class="code-snippet">9d3fe9434b917c3296515b37952fc32892b42641d29936263344999e64efaf25</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdatePolicyCore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a1200.0xa787296b8b20.ImageSectionObject.updatepolicycore.dll.img</b></td>
+                <td><code class="code-snippet">9d3fe9434b917c3296515b37952fc32892b42641d29936263344999e64efaf25</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdatePolicyCore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a1200.0xa787296b8b20.ImageSectionObject.updatepolicycore.dll-2.img</b></td>
+                <td><code class="code-snippet">9d3fe9434b917c3296515b37952fc32892b42641d29936263344999e64efaf25</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-3.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-4.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-1.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-2.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-1.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-2.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-3.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-4.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-2.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-3.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-5.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-6.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdateDeploy.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a60b650.0xa78729e9e010.ImageSectionObject.updatedeploy.dll.img</b></td>
+                <td><code class="code-snippet">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdatePolicyCore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a1200.0xa787296b8b20.ImageSectionObject.updatepolicycore.dll-1.img</b></td>
+                <td><code class="code-snippet">9d3fe9434b917c3296515b37952fc32892b42641d29936263344999e64efaf25</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdatePolicyCore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a1200.0xa787296b8b20.ImageSectionObject.updatepolicycore.dll.img</b></td>
+                <td><code class="code-snippet">9d3fe9434b917c3296515b37952fc32892b42641d29936263344999e64efaf25</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdatePolicyCore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a1200.0xa787296b8b20.ImageSectionObject.updatepolicycore.dll-2.img</b></td>
+                <td><code class="code-snippet">9d3fe9434b917c3296515b37952fc32892b42641d29936263344999e64efaf25</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-3.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-4.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-1.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-2.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-1.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-2.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-3.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-3.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-4.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-1.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-2.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-4.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-2.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-3.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-5.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-6.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-4.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-2.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-3.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-5.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-6.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-1.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-2.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wupscore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a604440.0xa787293c1270.ImageSectionObject.wupscore.dll-3.img</b></td>
+                <td><code class="code-snippet">ed549b48c2da58bf5534b8772672c9d1e2dbee61d4ff440f73a1317f7272f4e5</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-3.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-4.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-1.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuapicore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729ae9d10.0xa78729a40ca0.ImageSectionObject.wuapicore.dll-2.img</b></td>
+                <td><code class="code-snippet">452bdf5054b3a85650c7686ee27fc113c769165b1e73fd8540d66112ac95a2f6</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-4.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-2.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-3.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa78729cd3aa0.0xa7872999d6e0.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">9f14aef9cefab2d2e661972d5e43238a4f8bc10c3f29427856474c6a4205e1dc</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-5.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-1.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xa7872a2a0710.0xa78729518b20.ImageSectionObject.UusBrain.dll-6.img</b></td>
+                <td><code class="code-snippet">312e7932c5eeb53c4e663a17125ea99340dc9e07bebff103c6734b64f7022551</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+</body>
+</html>

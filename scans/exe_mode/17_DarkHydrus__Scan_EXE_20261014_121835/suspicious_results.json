@@ -1,0 +1,897 @@
+{
+    "suspicious_results": [
+        {
+            "pid": 5700,
+            "name": "DarkHydrusImpl",
+            "path": "",
+            "status": "suspicious",
+            "score": 3,
+            "reasons": [
+                "Executable (DarkHydrusImpl) not found in baseline database"
+            ]
+        },
+        {
+            "pid": 1280,
+            "name": "DarkHydrusImpl",
+            "path": "",
+            "status": "suspicious",
+            "score": 3,
+            "reasons": [
+                "Executable (DarkHydrusImpl) not found in baseline database"
+            ]
+        },
+        {
+            "pid": 5476,
+            "name": "DarkHydrusImpl",
+            "path": "",
+            "status": "suspicious",
+            "score": 3,
+            "reasons": [
+                "Executable (DarkHydrusImpl) not found in baseline database"
+            ]
+        }
+    ],
+    "all_results": [
+        {
+            "pid": 4,
+            "name": "System",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (System)"
+            ]
+        },
+        {
+            "pid": 72,
+            "name": "Registry",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (Registry)"
+            ]
+        },
+        {
+            "pid": 524,
+            "name": "smss.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (smss.exe)"
+            ]
+        },
+        {
+            "pid": 620,
+            "name": "csrss.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (csrss.exe)"
+            ]
+        },
+        {
+            "pid": 696,
+            "name": "wininit.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (wininit.exe)"
+            ]
+        },
+        {
+            "pid": 704,
+            "name": "csrss.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (csrss.exe)"
+            ]
+        },
+        {
+            "pid": 752,
+            "name": "winlogon.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (winlogon.exe)"
+            ]
+        },
+        {
+            "pid": 792,
+            "name": "services.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (services.exe)"
+            ]
+        },
+        {
+            "pid": 824,
+            "name": "lsass.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (lsass.exe)"
+            ]
+        },
+        {
+            "pid": 904,
+            "name": "fontdrvhost.ex",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (fontdrvhost.ex)"
+            ]
+        },
+        {
+            "pid": 912,
+            "name": "fontdrvhost.ex",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (fontdrvhost.ex)"
+            ]
+        },
+        {
+            "pid": 948,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 108,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 568,
+            "name": "dwm.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (dwm.exe)"
+            ]
+        },
+        {
+            "pid": 1048,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1064,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1096,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1116,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1292,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1400,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1528,
+            "name": "MemCompression",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (MemCompression)"
+            ]
+        },
+        {
+            "pid": 1608,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1688,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1704,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1756,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1856,
+            "name": "spoolsv.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (spoolsv.exe)"
+            ]
+        },
+        {
+            "pid": 1888,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 1928,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 2044,
+            "name": "rundll32.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 2080,
+            "name": "sihost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (sihost.exe)"
+            ]
+        },
+        {
+            "pid": 2116,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 2268,
+            "name": "taskhostw.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (taskhostw.exe)"
+            ]
+        },
+        {
+            "pid": 2284,
+            "name": "taskhostw.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (taskhostw.exe)"
+            ]
+        },
+        {
+            "pid": 2452,
+            "name": "ctfmon.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (ctfmon.exe)"
+            ]
+        },
+        {
+            "pid": 2508,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 2680,
+            "name": "VGAuthService.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (VGAuthService.)"
+            ]
+        },
+        {
+            "pid": 2692,
+            "name": "vm3dservice.ex",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (vm3dservice.ex)"
+            ]
+        },
+        {
+            "pid": 2720,
+            "name": "vmtoolsd.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (vmtoolsd.exe)"
+            ]
+        },
+        {
+            "pid": 2772,
+            "name": "MsMpEng.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (MsMpEng.exe)"
+            ]
+        },
+        {
+            "pid": 3032,
+            "name": "vm3dservice.ex",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (vm3dservice.ex)"
+            ]
+        },
+        {
+            "pid": 976,
+            "name": "WmiPrvSE.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (WmiPrvSE.exe)"
+            ]
+        },
+        {
+            "pid": 3384,
+            "name": "userinit.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (userinit.exe)"
+            ]
+        },
+        {
+            "pid": 3424,
+            "name": "dllhost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (dllhost.exe)"
+            ]
+        },
+        {
+            "pid": 3452,
+            "name": "explorer.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (explorer.exe)"
+            ]
+        },
+        {
+            "pid": 3840,
+            "name": "msdtc.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (msdtc.exe)"
+            ]
+        },
+        {
+            "pid": 4212,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 4492,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 4612,
+            "name": "StartMenuExper",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (StartMenuExper)"
+            ]
+        },
+        {
+            "pid": 4672,
+            "name": "RuntimeBroker.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (RuntimeBroker.)"
+            ]
+        },
+        {
+            "pid": 4804,
+            "name": "SearchApp.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 4900,
+            "name": "RuntimeBroker.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (RuntimeBroker.)"
+            ]
+        },
+        {
+            "pid": 4916,
+            "name": "SearchIndexer.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (SearchIndexer.)"
+            ]
+        },
+        {
+            "pid": 5388,
+            "name": "SecurityHealth",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 5416,
+            "name": "SecurityHealth",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 5464,
+            "name": "vmtoolsd.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (vmtoolsd.exe)"
+            ]
+        },
+        {
+            "pid": 6116,
+            "name": "RuntimeBroker.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (RuntimeBroker.)"
+            ]
+        },
+        {
+            "pid": 4576,
+            "name": "SgrmBroker.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 5624,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 5608,
+            "name": "ShellExperienc",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (ShellExperienc)"
+            ]
+        },
+        {
+            "pid": 5872,
+            "name": "RuntimeBroker.",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (RuntimeBroker.)"
+            ]
+        },
+        {
+            "pid": 5396,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 996,
+            "name": "ApplicationFra",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 1268,
+            "name": "smartscreen.ex",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (smartscreen.ex)"
+            ]
+        },
+        {
+            "pid": 1432,
+            "name": "svchost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (svchost.exe)"
+            ]
+        },
+        {
+            "pid": 5792,
+            "name": "dllhost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (dllhost.exe)"
+            ]
+        },
+        {
+            "pid": 4160,
+            "name": "msedge.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 6104,
+            "name": "msedge.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 4296,
+            "name": "msedge.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 3996,
+            "name": "msedge.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 2408,
+            "name": "msedge.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 4472,
+            "name": "msedge.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 2520,
+            "name": "msedge.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 5700,
+            "name": "DarkHydrusImpl",
+            "path": "",
+            "status": "suspicious",
+            "score": 3,
+            "reasons": [
+                "Executable (DarkHydrusImpl) not found in baseline database"
+            ]
+        },
+        {
+            "pid": 3612,
+            "name": "notepad.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (notepad.exe)"
+            ]
+        },
+        {
+            "pid": 1280,
+            "name": "DarkHydrusImpl",
+            "path": "",
+            "status": "suspicious",
+            "score": 3,
+            "reasons": [
+                "Executable (DarkHydrusImpl) not found in baseline database"
+            ]
+        },
+        {
+            "pid": 2276,
+            "name": "audiodg.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (audiodg.exe)"
+            ]
+        },
+        {
+            "pid": 5476,
+            "name": "DarkHydrusImpl",
+            "path": "",
+            "status": "suspicious",
+            "score": 3,
+            "reasons": [
+                "Executable (DarkHydrusImpl) not found in baseline database"
+            ]
+        },
+        {
+            "pid": 6128,
+            "name": "SearchProtocol",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (SearchProtocol)"
+            ]
+        },
+        {
+            "pid": 2136,
+            "name": "msedge.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 5084,
+            "name": "iexplore.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 5380,
+            "name": "iexplore.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 6048,
+            "name": "SearchFilterHo",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (SearchFilterHo)"
+            ]
+        },
+        {
+            "pid": 6080,
+            "name": "msedge.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Known EXE (Baseline Database Match)"
+            ]
+        },
+        {
+            "pid": 4304,
+            "name": "SearchProtocol",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (SearchProtocol)"
+            ]
+        },
+        {
+            "pid": 5812,
+            "name": "cmd.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (cmd.exe)"
+            ]
+        },
+        {
+            "pid": 1896,
+            "name": "conhost.exe",
+            "path": "",
+            "status": "clean",
+            "score": 0,
+            "reasons": [
+                "Standard Windows Process (conhost.exe)"
+            ]
+        }
+    ],
+    "plugin_findings": []
+}

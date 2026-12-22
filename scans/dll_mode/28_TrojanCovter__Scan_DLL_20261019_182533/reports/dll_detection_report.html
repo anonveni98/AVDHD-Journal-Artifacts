@@ -1,0 +1,1772 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVDHD DLL Hijacking Forensics & ML Threat Report - AVDHD Forensics</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151d30;
+            --card-border: #23304d;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-purple: #a855f7;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+            --accent-red: #ef4444;
+            --accent-critical: #dc2626;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.875rem;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .header .badge-ml {
+            background: linear-gradient(135deg, #0284c7, #7c3aed);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.375rem;
+            letter-spacing: 0.05em;
+        }
+        .timestamp {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .metric-card .title {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .metric-card .value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        .value.red { color: var(--accent-red); }
+        .value.green { color: var(--accent-green); }
+        .value.yellow { color: var(--accent-yellow); }
+        .value.blue { color: var(--accent-cyan); }
+        .value.purple { color: var(--accent-purple); }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            margin-bottom: 2.5rem;
+        }
+        th, td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+        th {
+            background-color: #111a2e;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .badge-critical { background: rgba(220, 38, 38, 0.25); color: #f87171; border: 1px solid #ef4444; }
+        .badge-high { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+        .badge-moderate { background: rgba(234, 179, 8, 0.2); color: var(--accent-yellow); }
+        .badge-low { background: rgba(56, 189, 248, 0.2); color: var(--accent-cyan); }
+        .badge-clean { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+
+        .mitre-tag {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .score-bar-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .score-bar {
+            width: 70px;
+            height: 8px;
+            background: #23304d;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .score-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+        .score-fill.red { background: var(--accent-red); }
+        .score-fill.yellow { background: var(--accent-yellow); }
+        .score-fill.green { background: var(--accent-green); }
+
+        .code-snippet {
+            font-family: 'Courier New', monospace;
+            background: #060911;
+            padding: 0.35rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            color: #38bdf8;
+            word-break: break-all;
+        }
+        ul.reasons-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+        ul.reasons-list li {
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>AVDHD DLL Hijacking Forensics & ML Threat Report <span class="badge-ml">ML Scoring Engine</span></h1>
+            <div class="timestamp">AVDHD Forensics &bull; Multi-Vector Threat Analysis &bull; Generated: 2026-10-19 18:27:54</div>
+        </div>
+    </div>
+
+    <div class="metrics-grid">
+        
+        <div class="metric-card">
+            <div class="title">Total DLLs Evaluated</div>
+            <div class="value blue">2,142</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Hijacking Candidates</div>
+            <div class="value red">29</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Critical Risk Detections</div>
+            <div class="value green">0</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Side-Loading (T1574.002)</div>
+            <div class="value green">0</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Extracted Binaries</div>
+            <div class="value blue">35</div>
+        </div>
+        
+    </div>
+
+    
+    <div class="section-title">🚨 Detected DLL Hijacking & Side-Loading Candidates</div>
+    <table>
+        <thead>
+            <tr>
+                <th>PID</th>
+                <th>Target DLL</th>
+                <th>Loaded Path</th>
+                <th>ML Threat Score</th>
+                <th>MITRE ATT&CK</th>
+                <th>Risk Level</th>
+                <th>Forensic & ML Detection Drivers</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            
+            <tr>
+                <td><b>1184</b></td>
+                <td><code class="code-snippet">wuuhext.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\AMD64\wuuhext.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\UUS\AMD64\wuuhext.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1184</b></td>
+                <td><code class="code-snippet">wuuhosdeployment.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\AMD64\wuuhosdeployment.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\UUS\AMD64\wuuhosdeployment.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1184</b></td>
+                <td><code class="code-snippet">UpdateDeploy.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\AMD64\UpdateDeploy.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (UpdateDeploy.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1184</b></td>
+                <td><code class="code-snippet">UsoSvcImpl.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\WINDOWS\uus\AMD64\UsoSvcImpl.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (UsoSvcImpl.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1184</b></td>
+                <td><code class="code-snippet">uusbrain.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\WINDOWS\uus\AMD64\uusbrain.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (uusbrain.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1184</b></td>
+                <td><code class="code-snippet">wuauengcore.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\AMD64\wuauengcore.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wuauengcore.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3508</b></td>
+                <td><code class="code-snippet">Microsoft.UI.Xaml.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">-</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (Microsoft.UI.Xaml.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>4336</b></td>
+                <td><code class="code-snippet">SecurityHealthProxyStub.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\SecurityHealthProxyStub.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\SecurityHealthProxyStub.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3432</b></td>
+                <td><code class="code-snippet">SecurityHealthProxyStub.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\SecurityHealthProxyStub.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\SecurityHealthProxyStub.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>4336</b></td>
+                <td><code class="code-snippet">DPAPI.DLL</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\DPAPI.DLL</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\DPAPI.DLL</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>4336</b></td>
+                <td><code class="code-snippet">DSREG.DLL</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\DSREG.DLL</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\DSREG.DLL</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>4336</b></td>
+                <td><code class="code-snippet">WINHTTP.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\WINHTTP.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\WINHTTP.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1184</b></td>
+                <td><code class="code-snippet">wuuhdrv.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\UUS\AMD64\wuuhdrv.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>6%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 6%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>HIGH-RISK</li>
+                            
+                            <li>Unknown DLL name (wuuhdrv.dll) not present in baseline database</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>4336</b></td>
+                <td><code class="code-snippet">bcrypt.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\bcrypt.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\bcrypt.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>4336</b></td>
+                <td><code class="code-snippet">NETAPI32.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\NETAPI32.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\NETAPI32.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>4336</b></td>
+                <td><code class="code-snippet">netutils.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\netutils.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\netutils.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>4336</b></td>
+                <td><code class="code-snippet">SecurityHealthAgent.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\SecurityHealthAgent.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\SecurityHealthAgent.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3432</b></td>
+                <td><code class="code-snippet">Microsoft.InputStateManager.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">-</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (Microsoft.InputStateManager.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3432</b></td>
+                <td><code class="code-snippet">D3DCOMPILER_47.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">-</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: -</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3732</b></td>
+                <td><code class="code-snippet">CRYPTBASE.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\CRYPTBASE.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\CRYPTBASE.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3732</b></td>
+                <td><code class="code-snippet">DPAPI.DLL</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\DPAPI.DLL</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\DPAPI.DLL</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3732</b></td>
+                <td><code class="code-snippet">DSREG.DLL</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\DSREG.DLL</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\DSREG.DLL</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3732</b></td>
+                <td><code class="code-snippet">WINHTTP.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\WINHTTP.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\WINHTTP.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3732</b></td>
+                <td><code class="code-snippet">bcrypt.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\bcrypt.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\bcrypt.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3732</b></td>
+                <td><code class="code-snippet">NETAPI32.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\NETAPI32.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\NETAPI32.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3432</b></td>
+                <td><code class="code-snippet">WindowsInternal.ShellUI.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\ShellComponents\WindowsInternal.ShellUI.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>4%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 4%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Unknown DLL name (WindowsInternal.ShellUI.dll) not present in baseline database</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3732</b></td>
+                <td><code class="code-snippet">netutils.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\netutils.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\netutils.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3432</b></td>
+                <td><code class="code-snippet">WindowsInternal.ComposableShell.DesktopHosting.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\ShellComponents\WindowsInternal.ComposableShell.DesktopHosting.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\ShellComponents\WindowsInternal.ComposableShell.DesktopHosting.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3732</b></td>
+                <td><code class="code-snippet">SecurityHealthAgent.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">\\?\C:\Windows\System32\SecurityHealthAgent.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>5%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>MODERATE-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: \\?\C:\Windows\System32\SecurityHealthAgent.dll</li>
+                            
+                            <li>Network/UNC path</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+
+    
+    <div class="section-title">📦 Dumped Memory PE Artifacts & Structural Analysis</div>
+    <table>
+        <thead>
+            <tr>
+                <th>DLL Name</th>
+                <th>Extracted Memory Section</th>
+                <th>Dump Filename</th>
+                <th>SHA256 Hash</th>
+                <th>VirusTotal / Sandbox</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><code>wuuhosdeployment.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8756a628d0.0xba87565a6820.ImageSectionObject.wuuhosdeployment.dll.img</b></td>
+                <td><code class="code-snippet">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>UpdateDeploy.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8756a47670.0xba8756702520.ImageSectionObject.UpdateDeploy.dll.img</b></td>
+                <td><code class="code-snippet">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>uusbrain.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755ea58d0.0xba875606c010.ImageSectionObject.UusBrain.dll.img</b></td>
+                <td><code class="code-snippet">162f45ab81f603b118952dba8a367bd2d8a821fd9bb1826f59c8827c3275cfd7</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuauengcore.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755ed22e0.0xba875606aad0.ImageSectionObject.wuauengcore.dll.img</b></td>
+                <td><code class="code-snippet">6bf8ca554ba0829d11b89cd0098d43418dc8c551e78849d4ddf1fc71adc01aea</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>Microsoft.UI.Xaml.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba875622ea60.0xba8756069570.ImageSectionObject.Microsoft.UI.Xaml.dll.img</b></td>
+                <td><code class="code-snippet">98d29d508b5a13b1fc43654ac65ce0d9aba24d8d5ea7a00b61934c0f8ede7326</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>DPAPI.DLL</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755059ec0.0xba8754d962c0.ImageSectionObject.dpapi.dll.img</b></td>
+                <td><code class="code-snippet">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>DPAPI.DLL</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755059ec0.0xba8754d962c0.ImageSectionObject.dpapi.dll-1.img</b></td>
+                <td><code class="code-snippet">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>WINHTTP.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755699d80.0xba875570dc10.ImageSectionObject.winhttp.dll-1.img</b></td>
+                <td><code class="code-snippet">788a5b64a1ea0f498c2ad2a355d0161ad31e235a72c827eaed2d13b0d9d28a94</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>WINHTTP.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755699d80.0xba875570dc10.ImageSectionObject.winhttp.dll.img</b></td>
+                <td><code class="code-snippet">788a5b64a1ea0f498c2ad2a355d0161ad31e235a72c827eaed2d13b0d9d28a94</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>wuuhdrv.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8754afdc90.0xba875606a010.ImageSectionObject.wuuhdrv.dll.img</b></td>
+                <td><code class="code-snippet">ad9a7ef1af02d875975b1aba8f63e56d5f2d76400dd92daf616f8c8004ca8f68</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>bcrypt.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755058a70.0xba875484cc50.ImageSectionObject.bcrypt.dll.img</b></td>
+                <td><code class="code-snippet">b2f870bea0533397bd74b2abf1932ab634163d4c7629abebf459c3d996784f0e</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>bcrypt.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755058a70.0xba875484cc50.ImageSectionObject.bcrypt.dll-1.img</b></td>
+                <td><code class="code-snippet">b2f870bea0533397bd74b2abf1932ab634163d4c7629abebf459c3d996784f0e</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>NETAPI32.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87559c9e30.0xba8755be08a0.ImageSectionObject.netapi32.dll-1.img</b></td>
+                <td><code class="code-snippet">276f853bde4c91fcaa646c8d7505bae785289f04c5522410eff73b38cad98677</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>NETAPI32.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87559c9e30.0xba8755be08a0.ImageSectionObject.netapi32.dll.img</b></td>
+                <td><code class="code-snippet">276f853bde4c91fcaa646c8d7505bae785289f04c5522410eff73b38cad98677</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>netutils.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87550d4e50.0xba8754c7bcf0.ImageSectionObject.netutils.dll-1.img</b></td>
+                <td><code class="code-snippet">5315c8e13b9d7bf018ce9c7901d883e8d98a974a0a770d6c5a01bd0e794ce87d</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>netutils.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87550d4e50.0xba8754c7bcf0.ImageSectionObject.netutils.dll.img</b></td>
+                <td><code class="code-snippet">5315c8e13b9d7bf018ce9c7901d883e8d98a974a0a770d6c5a01bd0e794ce87d</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>SecurityHealthAgent.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87555132a0.0xba87527d8cc0.ImageSectionObject.SecurityHealthAgent.dll.img</b></td>
+                <td><code class="code-snippet">668dcb21ecf87b68fe947b37f7405f668bca8c680a44583b917132c3a33088bf</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>SecurityHealthAgent.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87555132a0.0xba87527d8cc0.ImageSectionObject.SecurityHealthAgent.dll-1.img</b></td>
+                <td><code class="code-snippet">668dcb21ecf87b68fe947b37f7405f668bca8c680a44583b917132c3a33088bf</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>Microsoft.InputStateManager.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8757d87100.0xba8756a3c010.ImageSectionObject.Microsoft.InputStateManager.dll.img</b></td>
+                <td><code class="code-snippet">dfe8ccc1082e4000be4497aae7d6bdd3cb26889425b7cf348faad88ee498956d</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>D3DCOMPILER_47.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba875527e700.0xba8754b70930.ImageSectionObject.D3DCompiler_47.dll.img</b></td>
+                <td><code class="code-snippet">bccac53117f9ad34d26ef8c8a1673f7459cf6eccadebeacb23e6b737a90f2e9d</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>CRYPTBASE.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87550569a0.0xba8754ca3160.ImageSectionObject.cryptbase.dll.img</b></td>
+                <td><code class="code-snippet">cb5046e17d899ea00115e4e7685a53946c913e987ab24775f6491d952d95fbec</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>DPAPI.DLL</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755059ec0.0xba8754d962c0.ImageSectionObject.dpapi.dll.img</b></td>
+                <td><code class="code-snippet">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>DPAPI.DLL</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755059ec0.0xba8754d962c0.ImageSectionObject.dpapi.dll-1.img</b></td>
+                <td><code class="code-snippet">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>WINHTTP.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755699d80.0xba875570dc10.ImageSectionObject.winhttp.dll-1.img</b></td>
+                <td><code class="code-snippet">788a5b64a1ea0f498c2ad2a355d0161ad31e235a72c827eaed2d13b0d9d28a94</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>WINHTTP.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755699d80.0xba875570dc10.ImageSectionObject.winhttp.dll.img</b></td>
+                <td><code class="code-snippet">788a5b64a1ea0f498c2ad2a355d0161ad31e235a72c827eaed2d13b0d9d28a94</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>bcrypt.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755058a70.0xba875484cc50.ImageSectionObject.bcrypt.dll.img</b></td>
+                <td><code class="code-snippet">b2f870bea0533397bd74b2abf1932ab634163d4c7629abebf459c3d996784f0e</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>bcrypt.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8755058a70.0xba875484cc50.ImageSectionObject.bcrypt.dll-1.img</b></td>
+                <td><code class="code-snippet">b2f870bea0533397bd74b2abf1932ab634163d4c7629abebf459c3d996784f0e</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>NETAPI32.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87559c9e30.0xba8755be08a0.ImageSectionObject.netapi32.dll-1.img</b></td>
+                <td><code class="code-snippet">276f853bde4c91fcaa646c8d7505bae785289f04c5522410eff73b38cad98677</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>NETAPI32.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87559c9e30.0xba8755be08a0.ImageSectionObject.netapi32.dll.img</b></td>
+                <td><code class="code-snippet">276f853bde4c91fcaa646c8d7505bae785289f04c5522410eff73b38cad98677</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>WindowsInternal.ShellUI.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8756a72780.0xba8756d135b0.ImageSectionObject.WindowsInternal.ShellUI.dll.img</b></td>
+                <td><code class="code-snippet">485663d96f1e9936f24d96f3513efaba9375c415b842634d7dc48c72fe943fe4</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>netutils.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87550d4e50.0xba8754c7bcf0.ImageSectionObject.netutils.dll-1.img</b></td>
+                <td><code class="code-snippet">5315c8e13b9d7bf018ce9c7901d883e8d98a974a0a770d6c5a01bd0e794ce87d</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>netutils.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87550d4e50.0xba8754c7bcf0.ImageSectionObject.netutils.dll.img</b></td>
+                <td><code class="code-snippet">5315c8e13b9d7bf018ce9c7901d883e8d98a974a0a770d6c5a01bd0e794ce87d</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>WindowsInternal.ComposableShell.DesktopHosting.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba8756a6ec20.0xba87565d3bf0.ImageSectionObject.WindowsInternal.ComposableShell.DesktopHosting.dll.img</b></td>
+                <td><code class="code-snippet">2a7c2615690d876ea19c7d063f94e810daaeb34f836657684e62570d9a441cc3</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>SecurityHealthAgent.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87555132a0.0xba87527d8cc0.ImageSectionObject.SecurityHealthAgent.dll.img</b></td>
+                <td><code class="code-snippet">668dcb21ecf87b68fe947b37f7405f668bca8c680a44583b917132c3a33088bf</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>SecurityHealthAgent.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xba87555132a0.0xba87527d8cc0.ImageSectionObject.SecurityHealthAgent.dll-1.img</b></td>
+                <td><code class="code-snippet">668dcb21ecf87b68fe947b37f7405f668bca8c680a44583b917132c3a33088bf</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+</body>
+</html>

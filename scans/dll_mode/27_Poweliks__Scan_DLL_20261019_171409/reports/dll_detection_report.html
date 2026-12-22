@@ -1,0 +1,1248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVDHD DLL Hijacking Forensics & ML Threat Report - AVDHD Forensics</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151d30;
+            --card-border: #23304d;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-purple: #a855f7;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+            --accent-red: #ef4444;
+            --accent-critical: #dc2626;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.875rem;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .header .badge-ml {
+            background: linear-gradient(135deg, #0284c7, #7c3aed);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.375rem;
+            letter-spacing: 0.05em;
+        }
+        .timestamp {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .metric-card .title {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .metric-card .value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        .value.red { color: var(--accent-red); }
+        .value.green { color: var(--accent-green); }
+        .value.yellow { color: var(--accent-yellow); }
+        .value.blue { color: var(--accent-cyan); }
+        .value.purple { color: var(--accent-purple); }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            margin-bottom: 2.5rem;
+        }
+        th, td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+        th {
+            background-color: #111a2e;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .badge-critical { background: rgba(220, 38, 38, 0.25); color: #f87171; border: 1px solid #ef4444; }
+        .badge-high { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+        .badge-moderate { background: rgba(234, 179, 8, 0.2); color: var(--accent-yellow); }
+        .badge-low { background: rgba(56, 189, 248, 0.2); color: var(--accent-cyan); }
+        .badge-clean { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+
+        .mitre-tag {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .score-bar-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .score-bar {
+            width: 70px;
+            height: 8px;
+            background: #23304d;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .score-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+        .score-fill.red { background: var(--accent-red); }
+        .score-fill.yellow { background: var(--accent-yellow); }
+        .score-fill.green { background: var(--accent-green); }
+
+        .code-snippet {
+            font-family: 'Courier New', monospace;
+            background: #060911;
+            padding: 0.35rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            color: #38bdf8;
+            word-break: break-all;
+        }
+        ul.reasons-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+        ul.reasons-list li {
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>AVDHD DLL Hijacking Forensics & ML Threat Report <span class="badge-ml">ML Scoring Engine</span></h1>
+            <div class="timestamp">AVDHD Forensics &bull; Multi-Vector Threat Analysis &bull; Generated: 2026-10-19 17:17:34</div>
+        </div>
+    </div>
+
+    <div class="metrics-grid">
+        
+        <div class="metric-card">
+            <div class="title">Total DLLs Evaluated</div>
+            <div class="value blue">4,208</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Hijacking Candidates</div>
+            <div class="value red">18</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Critical Risk Detections</div>
+            <div class="value green">0</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Side-Loading (T1574.002)</div>
+            <div class="value green">0</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Extracted Binaries</div>
+            <div class="value blue">28</div>
+        </div>
+        
+    </div>
+
+    
+    <div class="section-title">🚨 Detected DLL Hijacking & Side-Loading Candidates</div>
+    <table>
+        <thead>
+            <tr>
+                <th>PID</th>
+                <th>Target DLL</th>
+                <th>Loaded Path</th>
+                <th>ML Threat Score</th>
+                <th>MITRE ATT&CK</th>
+                <th>Risk Level</th>
+                <th>Forensic & ML Detection Drivers</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            
+            <tr>
+                <td><b>1404</b></td>
+                <td><code class="code-snippet">System.Configuration.Install.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Confe64a9051#\6d585ae552d8121e2321b5ee100955ff\System.Configuration.Install.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Confe64a9051#\6d585ae552d8121e2321b5ee100955ff\System.Configuration.Install.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1404</b></td>
+                <td><code class="code-snippet">System.Transactions.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Transactions\8cf69b2ee1126c11a4965ce03cac7452\System.Transactions.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Transactions\8cf69b2ee1126c11a4965ce03cac7452\System.Transactions.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1404</b></td>
+                <td><code class="code-snippet">System.Configuration.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Configuration\053d057c90af827d0929a6aba7feabcf\System.Configuration.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Configuration\053d057c90af827d0929a6aba7feabcf\System.Configuration.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1404</b></td>
+                <td><code class="code-snippet">System.Data.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Data\84aed1edd797cb6d561bc7bf355d46b2\System.Data.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Data\84aed1edd797cb6d561bc7bf355d46b2\System.Data.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1404</b></td>
+                <td><code class="code-snippet">System.Management.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Management\a00d58ba692a8febe63782689321bb04\System.Management.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Management\a00d58ba692a8febe63782689321bb04\System.Management.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1404</b></td>
+                <td><code class="code-snippet">System.DirectoryServices.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Dired13b18a9#\79f99918023317d012fe2183f857bb1c\System.DirectoryServices.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Dired13b18a9#\79f99918023317d012fe2183f857bb1c\System.DirectoryServices.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1404</b></td>
+                <td><code class="code-snippet">System.Xml.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Xml\eab83bdd6eee1b956e2c8aef88914cc1\System.Xml.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Xml\eab83bdd6eee1b956e2c8aef88914cc1\System.Xml.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1404</b></td>
+                <td><code class="code-snippet">System.Core.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Core\dbf675a2e7564fd29ec8b82b29a1a2fe\System.Core.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Core\dbf675a2e7564fd29ec8b82b29a1a2fe\System.Core.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1404</b></td>
+                <td><code class="code-snippet">System.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System\372e9962a41f186f070f1cb9f93273ee\System.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System\372e9962a41f186f070f1cb9f93273ee\System.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>1404</b></td>
+                <td><code class="code-snippet">mscorlib.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\mscorlib\97c421700557a331a31041b81ac3b698\mscorlib.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\mscorlib\97c421700557a331a31041b81ac3b698\mscorlib.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3720</b></td>
+                <td><code class="code-snippet">System.Configuration.Install.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Confe64a9051#\6d585ae552d8121e2321b5ee100955ff\System.Configuration.Install.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Confe64a9051#\6d585ae552d8121e2321b5ee100955ff\System.Configuration.Install.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3720</b></td>
+                <td><code class="code-snippet">System.Management.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Management\a00d58ba692a8febe63782689321bb04\System.Management.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Management\a00d58ba692a8febe63782689321bb04\System.Management.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3720</b></td>
+                <td><code class="code-snippet">System.DirectoryServices.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Dired13b18a9#\79f99918023317d012fe2183f857bb1c\System.DirectoryServices.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Dired13b18a9#\79f99918023317d012fe2183f857bb1c\System.DirectoryServices.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3720</b></td>
+                <td><code class="code-snippet">System.Xml.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Xml\eab83bdd6eee1b956e2c8aef88914cc1\System.Xml.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Xml\eab83bdd6eee1b956e2c8aef88914cc1\System.Xml.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3720</b></td>
+                <td><code class="code-snippet">System.Core.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Core\dbf675a2e7564fd29ec8b82b29a1a2fe\System.Core.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Core\dbf675a2e7564fd29ec8b82b29a1a2fe\System.Core.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3720</b></td>
+                <td><code class="code-snippet">System.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\System\372e9962a41f186f070f1cb9f93273ee\System.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\System\372e9962a41f186f070f1cb9f93273ee\System.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3720</b></td>
+                <td><code class="code-snippet">mscorlib.ni.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">C:\Windows\assembly\NativeImages_v4.0.30319_64\mscorlib\97c421700557a331a31041b81ac3b698\mscorlib.ni.dll</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: C:\Windows\assembly\NativeImages_v4.0.30319_64\mscorlib\97c421700557a331a31041b81ac3b698\mscorlib.ni.dll</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+            
+            <tr>
+                <td><b>3908</b></td>
+                <td><code class="code-snippet">MpOav.dll</code></td>
+                <td><div style="max-width:320px; word-break:break-all; font-size:0.85rem;">-</div></td>
+                <td>
+                    <div class="score-bar-container">
+                        <b>3%</b>
+                        <div class="score-bar">
+                            <div class="score-fill green" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">-</span>
+                    
+                </td>
+                <td>
+                    <span class="badge badge-low">
+                        LOW
+                    </span>
+                </td>
+                <td>
+                    <ul class="reasons-list">
+                        
+                            
+                            <li>LOW-RISK</li>
+                            
+                            <li>Known DLL in unexpected path: -</li>
+                            
+                        
+                    </ul>
+                </td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+
+    
+    <div class="section-title">📦 Dumped Memory PE Artifacts & Structural Analysis</div>
+    <table>
+        <thead>
+            <tr>
+                <th>DLL Name</th>
+                <th>Extracted Memory Section</th>
+                <th>Dump Filename</th>
+                <th>SHA256 Hash</th>
+                <th>VirusTotal / Sandbox</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><code>System.Configuration.Install.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a43a860.0xac87192393d0.ImageSectionObject.System.Configuration.Install.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">8d96a3d63b64929f9818e31902c236330ace80fda28a186b1b8176cb900d1069</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Configuration.Install.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a43a860.0xac87192393d0.ImageSectionObject.System.Configuration.Install.ni.dll.img</b></td>
+                <td><code class="code-snippet">8d96a3d63b64929f9818e31902c236330ace80fda28a186b1b8176cb900d1069</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Transactions.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a4492c0.0xac871a846b70.ImageSectionObject.System.Transactions.ni.dll.img</b></td>
+                <td><code class="code-snippet">b3b552068a6d93d30bb6f9ca14341fc912d7c758b2ec9b401c8782a1ef82b788</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Configuration.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a444310.0xac871a847230.ImageSectionObject.System.Configuration.ni.dll.img</b></td>
+                <td><code class="code-snippet">bcb42a3fd1480f6c81fc8e61d3543e0d492511a65ff4f72ac026e0552a98c408</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Data.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a43fcc0.0xac87173614a0.ImageSectionObject.System.Data.ni.dll.img</b></td>
+                <td><code class="code-snippet">2b3f0a14644d280a23359f13d34edc7d427f8e109aa1294ff213832596ce380b</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Management.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871868f3a0.0xac8717360c30.ImageSectionObject.System.Management.ni.dll.img</b></td>
+                <td><code class="code-snippet">fd41e665410cd701a994bd4c8d8a98ed7c90819f0dfd13727f5afb09420c0773</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Management.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871868f3a0.0xac8717360c30.ImageSectionObject.System.Management.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">fd41e665410cd701a994bd4c8d8a98ed7c90819f0dfd13727f5afb09420c0773</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Xml.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a440620.0xac8717363300.ImageSectionObject.System.Xml.ni.dll.img</b></td>
+                <td><code class="code-snippet">ad8393bc35402a78a803073c70c520af035aceced94d2f964d2a6e8de4fc9802</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Xml.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a440620.0xac8717363300.ImageSectionObject.System.Xml.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">ad8393bc35402a78a803073c70c520af035aceced94d2f964d2a6e8de4fc9802</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Core.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a441430.0xac8717362a90.ImageSectionObject.System.Core.ni.dll.img</b></td>
+                <td><code class="code-snippet">cd62f9e332ba91b38fb2bff4624e69fb75e037764f20c3d2ff30e70da43852a1</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Core.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a441430.0xac8717362a90.ImageSectionObject.System.Core.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">cd62f9e332ba91b38fb2bff4624e69fb75e037764f20c3d2ff30e70da43852a1</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a440df0.0xac8717360a80.ImageSectionObject.System.ni.dll.img</b></td>
+                <td><code class="code-snippet">46f1d1ffb2fc953138b6977b9f789bf699adaeb5c9958caa35a9f65bdb61447c</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a440df0.0xac8717360a80.ImageSectionObject.System.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">46f1d1ffb2fc953138b6977b9f789bf699adaeb5c9958caa35a9f65bdb61447c</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>mscorlib.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a442ba0.0xac8714967c30.ImageSectionObject.mscorlib.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">3817abece264e9c9facfa8ecff748e83b2a6dffe635770f72dfd35d0a2b1c2bf</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>mscorlib.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a442ba0.0xac8714967c30.ImageSectionObject.mscorlib.ni.dll.img</b></td>
+                <td><code class="code-snippet">3817abece264e9c9facfa8ecff748e83b2a6dffe635770f72dfd35d0a2b1c2bf</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Configuration.Install.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a43a860.0xac87192393d0.ImageSectionObject.System.Configuration.Install.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">8d96a3d63b64929f9818e31902c236330ace80fda28a186b1b8176cb900d1069</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Configuration.Install.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a43a860.0xac87192393d0.ImageSectionObject.System.Configuration.Install.ni.dll.img</b></td>
+                <td><code class="code-snippet">8d96a3d63b64929f9818e31902c236330ace80fda28a186b1b8176cb900d1069</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Management.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871868f3a0.0xac8717360c30.ImageSectionObject.System.Management.ni.dll.img</b></td>
+                <td><code class="code-snippet">fd41e665410cd701a994bd4c8d8a98ed7c90819f0dfd13727f5afb09420c0773</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Management.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871868f3a0.0xac8717360c30.ImageSectionObject.System.Management.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">fd41e665410cd701a994bd4c8d8a98ed7c90819f0dfd13727f5afb09420c0773</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Xml.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a440620.0xac8717363300.ImageSectionObject.System.Xml.ni.dll.img</b></td>
+                <td><code class="code-snippet">ad8393bc35402a78a803073c70c520af035aceced94d2f964d2a6e8de4fc9802</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Xml.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a440620.0xac8717363300.ImageSectionObject.System.Xml.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">ad8393bc35402a78a803073c70c520af035aceced94d2f964d2a6e8de4fc9802</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Core.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a441430.0xac8717362a90.ImageSectionObject.System.Core.ni.dll.img</b></td>
+                <td><code class="code-snippet">cd62f9e332ba91b38fb2bff4624e69fb75e037764f20c3d2ff30e70da43852a1</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.Core.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a441430.0xac8717362a90.ImageSectionObject.System.Core.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">cd62f9e332ba91b38fb2bff4624e69fb75e037764f20c3d2ff30e70da43852a1</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a440df0.0xac8717360a80.ImageSectionObject.System.ni.dll.img</b></td>
+                <td><code class="code-snippet">46f1d1ffb2fc953138b6977b9f789bf699adaeb5c9958caa35a9f65bdb61447c</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>System.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a440df0.0xac8717360a80.ImageSectionObject.System.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">46f1d1ffb2fc953138b6977b9f789bf699adaeb5c9958caa35a9f65bdb61447c</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>mscorlib.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a442ba0.0xac8714967c30.ImageSectionObject.mscorlib.ni.dll-1.img</b></td>
+                <td><code class="code-snippet">3817abece264e9c9facfa8ecff748e83b2a6dffe635770f72dfd35d0a2b1c2bf</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>mscorlib.ni.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac871a442ba0.0xac8714967c30.ImageSectionObject.mscorlib.ni.dll.img</b></td>
+                <td><code class="code-snippet">3817abece264e9c9facfa8ecff748e83b2a6dffe635770f72dfd35d0a2b1c2bf</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td><code>MpOav.dll</code></td>
+                <td><span class="badge badge-low">ImageSectionObject</span></td>
+                <td><b>file.0xac8719084a40.0xac871986aa20.ImageSectionObject.MpOAV.dll.img</b></td>
+                <td><code class="code-snippet">b26ad63a92432b7d9fe5bf78e6bab1a92ebd6b52ef104f6a3d18f8d7bee9d818</code></td>
+                <td>
+                    <span style="font-size:0.85rem; color:var(--accent-yellow);">
+                        Not Scanned (Use Artifact Scanner)
+                    </span>
+                </td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+</body>
+</html>

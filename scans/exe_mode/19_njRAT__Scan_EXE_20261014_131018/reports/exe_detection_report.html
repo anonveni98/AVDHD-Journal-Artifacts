@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVDHD Anomalous Executable & Process Memory Report - Forensic Analysis Report</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --card-border: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+            --accent-red: #ef4444;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.875rem;
+            color: var(--accent-blue);
+        }
+        .timestamp {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .metric-card .title {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .metric-card .value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        .value.red { color: var(--accent-red); }
+        .value.green { color: var(--accent-green); }
+        .value.yellow { color: var(--accent-yellow); }
+        .value.blue { color: var(--accent-blue); }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            margin-bottom: 2rem;
+        }
+        th, td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+        th {
+            background-color: #1a2332;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-red { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+        .badge-yellow { background: rgba(234, 179, 8, 0.2); color: var(--accent-yellow); }
+        .badge-green { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+        .code-snippet {
+            font-family: 'Courier New', monospace;
+            background: #090d16;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            color: #38bdf8;
+            max-width: 400px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>AVDHD Anomalous Executable & Process Memory Report</h1>
+            <div class="timestamp">AVDHD Forensic Report &bull; Generated: 2026-10-14 13:13:38</div>
+        </div>
+    </div>
+
+    <div class="metrics-grid">
+        
+        <div class="metric-card">
+            <div class="title">Total Analyzed</div>
+            <div class="value blue">21</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Suspicious Anomalies</div>
+            <div class="value red">21</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Memory Injections (Malfind)</div>
+            <div class="value red">12</div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="title">Dumped Artifacts</div>
+            <div class="value yellow">74</div>
+        </div>
+        
+    </div>
+
+    
+    <div class="section-title">🔍 Baseline Executable Anomalies</div>
+    <table>
+        <thead>
+            <tr>
+                <th>PID</th>
+                <th>Process Name</th>
+                <th>Executable Path</th>
+                <th>Risk Score</th>
+                <th>Status</th>
+                <th>Detection Reasons</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><b>5428</b></td>
+                <td><code class="code-snippet">njRAT.exe</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (njRAT.exe) not found in baseline database</td>
+            </tr>
+            
+            <tr>
+                <td><b>5220</b></td>
+                <td><code class="code-snippet">njRAT.exe</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (njRAT.exe) not found in baseline database</td>
+            </tr>
+            
+            <tr>
+                <td><b>2452</b></td>
+                <td><code class="code-snippet">njq8.exe</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (njq8.exe) not found in baseline database</td>
+            </tr>
+            
+            <tr>
+                <td><b>4948</b></td>
+                <td><code class="code-snippet">njRAT.exe</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (njRAT.exe) not found in baseline database</td>
+            </tr>
+            
+            <tr>
+                <td><b>1176</b></td>
+                <td><code class="code-snippet">njRAT.exe</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (njRAT.exe) not found in baseline database</td>
+            </tr>
+            
+            <tr>
+                <td><b>5244</b></td>
+                <td><code class="code-snippet">njq8.exe</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (njq8.exe) not found in baseline database</td>
+            </tr>
+            
+            <tr>
+                <td><b>2304</b></td>
+                <td><code class="code-snippet">windows.exe</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (windows.exe) not found in baseline database</td>
+            </tr>
+            
+            <tr>
+                <td><b>3216</b></td>
+                <td><code class="code-snippet">njRAT.exe</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (njRAT.exe) not found in baseline database</td>
+            </tr>
+            
+            <tr>
+                <td><b>4452</b></td>
+                <td><code class="code-snippet">njRAT.exe</code></td>
+                <td><i>N/A (pslist)</i></td>
+                <td><b>3</b></td>
+                <td>
+                    <span class="badge badge-yellow">
+                        suspicious
+                    </span>
+                </td>
+                <td>Executable (njRAT.exe) not found in baseline database</td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+
+    
+    <div class="section-title">⚠️ Memory Injection & Hollowing Findings (windows.malfind)</div>
+    <table>
+        <thead>
+            <tr>
+                <th>PID</th>
+                <th>Process Name</th>
+                <th>VAD Start - End</th>
+                <th>Protection</th>
+                <th>Tag</th>
+                <th>Injected Code Hex / Disassembly</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><b>4340</b></td>
+                <td><code>SearchApp.exe</code></td>
+                <td>2112819953664 - 2112820084735</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">84 c0 c0 00 00 00 00 00 4c 4d bd 00 00 00 00 00 84 c0 c0 00 00 00 00 00 00 00 00 00 56 00 00 00 f0 d6 a2 08 00 00 00 00 09 04 00 00 00 00 00 00 70 d6 a2 08 00 00 00 00 fe ff ff ff ff ff ff 7f</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>4340</b></td>
+                <td><code>SearchApp.exe</code></td>
+                <td>2113099661312 - 2113100070911</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">89 78 20 55 48 8d a8 98 fe ff ff 48 81 ec 60 02 00 00 48 8b 05 6f 4b 30 00 48 33 c4 48 89 85 50 01 00 00 8b f1 bb 00 01 00 00 44 8b c3 48 8d 4c 24 50 33 d2 e8 c5 cf 19 00 48 8d 05 c8 68 1f 00</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>5428</b></td>
+                <td><code>njRAT.exe</code></td>
+                <td>87556096 - 87621631</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">c4 9f 53 9d 16 b1 00 01 ee ff ee ff 02 00 00 00 a4 00 38 05 a4 00 38 05 00 00 38 05 00 00 38 05 0f 00 00 00 a8 04 38 05 00 f0 38 05 0e 00 00 00 01 00 00 00 00 00 00 00 f0 0f 38 05 f0 0f 38 05</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>4948</b></td>
+                <td><code>njRAT.exe</code></td>
+                <td>84213760 - 84279295</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">3b 0d d0 89 ff c3 00 01 ee ff ee ff 02 00 00 00 a4 00 05 05 a4 00 05 05 00 00 05 05 00 00 05 05 0f 00 00 00 a8 04 05 05 00 f0 05 05 0e 00 00 00 01 00 00 00 00 00 00 00 f0 0f 05 05 f0 0f 05 05</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>1176</b></td>
+                <td><code>njRAT.exe</code></td>
+                <td>12255232 - 12320767</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">ca b2 5e 29 9d 88 00 01 ee ff ee ff 02 00 00 00 a4 00 bb 00 a4 00 bb 00 00 00 bb 00 00 00 bb 00 0f 00 00 00 a8 04 bb 00 00 f0 bb 00 09 00 00 00 01 00 00 00 00 00 00 00 f0 5f bb 00 f0 5f bb 00</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>2304</b></td>
+                <td><code>windows.exe</code></td>
+                <td>12124160 - 12189695</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">43 0d 1a 19 cd 91 00 01 ee ff ee ff 02 00 00 00 a4 00 b9 00 a4 00 b9 00 00 00 b9 00 00 00 b9 00 0f 00 00 00 a8 04 b9 00 00 f0 b9 00 09 00 00 00 01 00 00 00 00 00 00 00 f0 5f b9 00 f0 5f b9 00</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>3216</b></td>
+                <td><code>njRAT.exe</code></td>
+                <td>94830592 - 94896127</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">e1 6e 90 9a e2 3e 00 01 ee ff ee ff 02 00 00 00 a4 00 a7 05 a4 00 a7 05 00 00 a7 05 00 00 a7 05 0f 00 00 00 a8 04 a7 05 00 f0 a7 05 0a 00 00 00 01 00 00 00 00 00 00 00 f0 4f a7 05 f0 4f a7 05</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>4452</b></td>
+                <td><code>njRAT.exe</code></td>
+                <td>13434880 - 13500415</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">d2 ef 5a 32 b1 e3 00 01 ee ff ee ff 02 00 00 00 a4 00 cd 00 a4 00 cd 00 00 00 cd 00 00 00 cd 00 0f 00 00 00 a8 04 cd 00 00 f0 cd 00 0e 00 00 00 01 00 00 00 00 00 00 00 f0 0f cd 00 f0 0f cd 00</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>4452</b></td>
+                <td><code>njRAT.exe</code></td>
+                <td>85327872 - 85393407</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">f7 97 37 8d 8f c0 00 01 ee ff ee ff 02 00 00 00 a4 00 16 05 a4 00 16 05 00 00 16 05 00 00 16 05 0f 00 00 00 a8 04 16 05 00 f0 16 05 0a 00 00 00 01 00 00 00 00 00 00 00 f0 4f 16 05 f0 4f 16 05</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>4452</b></td>
+                <td><code>njRAT.exe</code></td>
+                <td>127729664 - 127746047</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">00 00 00 00 80 3f 16 05 80 3f 16 05 00 00 16 05 50 08 9d 07 00 10 9d 07 00 40 9d 07 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>4452</b></td>
+                <td><code>njRAT.exe</code></td>
+                <td>2144141312 - 2144468991</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">ec ff ff ff 04 00 00 00 01 00 00 00 00 02 0e 03 1c 00 00 00 68 01 d9 07 0c 00 00 00 34 27 b9 71 00 10 b8 71 e0 b2 c9 71 cc 1f b8 71 f0 53 09 00 00 00 00 00 40 80 cd 7f 60 80 cd 7f 00 00 00 00</div></td>
+            </tr>
+            
+            <tr>
+                <td><b>4452</b></td>
+                <td><code>njRAT.exe</code></td>
+                <td>2144075776 - 2144141311</td>
+                <td><span class="badge badge-red">PAGE_EXECUTE_READWRITE</span></td>
+                <td>VadS</td>
+                <td><div class="code-snippet">00 00 00 00 97 19 00 00 00 00 00 00 0c 00 00 00 b8 00 00 00 00 e9 0a f5 87 f4 b8 01 00 00 00 e9 00 f5 87 f4 b8 02 00 00 00 e9 f6 f4 87 f4 b8 03 00 00 00 e9 ec f4 87 f4 b8 04 00 00 00 e9 e2 f4</div></td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+
+    
+
+    
+    <div class="section-title">📦 Dumped Artifacts & Binaries</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Artifact Name</th>
+                <th>Original Path</th>
+                <th>Dump Filename</th>
+                <th>SHA256 Hash</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td><code>file.0xe289f6339760.0xe289f6388bf0.ImageSectionObject.wldp.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f6339760.0xe289f6388bf0.ImageSectionObject.wldp.dll.img</td>
+                <td><b>file.0xe289f6339760.0xe289f6388bf0.ImageSectionObject.wldp.dll.img</b></td>
+                <td><code class="code-snippet">14c171f76857945d5c80b1435d68e86f63cc1756680db0790a9aaa853ac49442</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49aace0.0xe289f47e11e0.ImageSectionObject.SHCore.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49aace0.0xe289f47e11e0.ImageSectionObject.SHCore.dll.img</td>
+                <td><b>file.0xe289f49aace0.0xe289f47e11e0.ImageSectionObject.SHCore.dll.img</b></td>
+                <td><code class="code-snippet">d9cbf6c7d7080e2e18b28a626659de1f463c155730a704e07fd477986baf8be5</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f451ab50.0xe289f49ccaf0.ImageSectionObject.ole32.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f451ab50.0xe289f49ccaf0.ImageSectionObject.ole32.dll.img</td>
+                <td><b>file.0xe289f451ab50.0xe289f49ccaf0.ImageSectionObject.ole32.dll.img</b></td>
+                <td><code class="code-snippet">f3f061b690f72411dc9db7c6dd2af9e42dfe6895ffd3e7324d4ac7c01f36a15b</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c252d0.0xe289f62fe730.ImageSectionObject.mscorlib.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c252d0.0xe289f62fe730.ImageSectionObject.mscorlib.dll.img</td>
+                <td><b>file.0xe289f8c252d0.0xe289f62fe730.ImageSectionObject.mscorlib.dll.img</b></td>
+                <td><code class="code-snippet">3da1db580af5b6718d841b7cb5bbbbeb56237acdfa5c0f63a52091d09936adeb</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c24b00.0xe289f77764f0.ImageSectionObject.Microsoft.VisualBasic.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c24b00.0xe289f77764f0.ImageSectionObject.Microsoft.VisualBasic.dll.img</td>
+                <td><b>file.0xe289f8c24b00.0xe289f77764f0.ImageSectionObject.Microsoft.VisualBasic.dll.img</b></td>
+                <td><code class="code-snippet">626e42a1ae9fa118ba737a637514c9756df1ae3f8ed152f6d7d7b5b6b875d3ba</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c0acf0.0xe289f7365810.ImageSectionObject.Accessibility.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c0acf0.0xe289f7365810.ImageSectionObject.Accessibility.dll.img</td>
+                <td><b>file.0xe289f8c0acf0.0xe289f7365810.ImageSectionObject.Accessibility.dll.img</b></td>
+                <td><code class="code-snippet">a548492627b6a41ba4cdbb9dcf7d135f34c4e69e77ce88fd8cf54661e62fdf6e</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49ef890.0xe289f49bdc30.ImageSectionObject.combase.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49ef890.0xe289f49bdc30.ImageSectionObject.combase.dll.img</td>
+                <td><b>file.0xe289f49ef890.0xe289f49bdc30.ImageSectionObject.combase.dll.img</b></td>
+                <td><code class="code-snippet">e1492321ecab78c9685a8d21554cc1f7e24f92ae40f08cb1513b5fae56f136e9</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d8ed0.0xe289f49bd2b0.ImageSectionObject.imm32.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d8ed0.0xe289f49bd2b0.ImageSectionObject.imm32.dll.img</td>
+                <td><b>file.0xe289f49d8ed0.0xe289f49bd2b0.ImageSectionObject.imm32.dll.img</b></td>
+                <td><code class="code-snippet">42800e657fbbf5efede158edd10f12f31a9d39a8fed33597c147688382bfb88e</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8925780.0xe289f64c5b50.ImageSectionObject.mswsock.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8925780.0xe289f64c5b50.ImageSectionObject.mswsock.dll.img</td>
+                <td><b>file.0xe289f8925780.0xe289f64c5b50.ImageSectionObject.mswsock.dll.img</b></td>
+                <td><code class="code-snippet">1c3ad35abdbc1b329c261411b72bf1af62d94782a655cbf3721332bd1d83b1bd</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe-2.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe-2.img</td>
+                <td><b>file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe-2.img</b></td>
+                <td><code class="code-snippet">5b508a9e09bdc20c727fa45912e638fc3c56db2a188cdaedd1c3417565e489d2</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c21db0.0xe289f7775410.ImageSectionObject.mscorjit.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c21db0.0xe289f7775410.ImageSectionObject.mscorjit.dll.img</td>
+                <td><b>file.0xe289f8c21db0.0xe289f7775410.ImageSectionObject.mscorjit.dll.img</b></td>
+                <td><code class="code-snippet">3e2ae8d0826712ade50132fa757b1c7242fe30c7c5ceb6b9ea27bb8defced0cb</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d8570.0xe289f1e4fd00.ImageSectionObject.nsi.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d8570.0xe289f1e4fd00.ImageSectionObject.nsi.dll.img</td>
+                <td><b>file.0xe289f49d8570.0xe289f1e4fd00.ImageSectionObject.nsi.dll.img</b></td>
+                <td><code class="code-snippet">3abdac643c5a625277bde7b46b07bb2f656d0061a820562d93d42de4bf49bbf6</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c0ab60.0xe289f7365660.ImageSectionObject.System.Drawing.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c0ab60.0xe289f7365660.ImageSectionObject.System.Drawing.dll.img</td>
+                <td><b>file.0xe289f8c0ab60.0xe289f7365660.ImageSectionObject.System.Drawing.dll.img</b></td>
+                <td><code class="code-snippet">f479fb78a37cab349f1d911eeb102f1ebf248a600ffced0598cbc9c6e35d867a</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49aa380.0xe289f44f1630.ImageSectionObject.gdi32full.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49aa380.0xe289f44f1630.ImageSectionObject.gdi32full.dll.img</td>
+                <td><b>file.0xe289f49aa380.0xe289f44f1630.ImageSectionObject.gdi32full.dll.img</b></td>
+                <td><code class="code-snippet">81fd90678c63d70a9fc3aed4494b951ab9db23f95c563cba226259fe050f363c</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c0c460.0xe289f736bd50.ImageSectionObject.System.XML.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c0c460.0xe289f736bd50.ImageSectionObject.System.XML.dll.img</td>
+                <td><b>file.0xe289f8c0c460.0xe289f736bd50.ImageSectionObject.System.XML.dll.img</b></td>
+                <td><code class="code-snippet">96e962acf66c10ddec8af0f2648f894d1c377aab0e6150896eb91bb58565bbf1</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c20e10.0xe289f701dcf0.ImageSectionObject.rasadhlp.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c20e10.0xe289f701dcf0.ImageSectionObject.rasadhlp.dll.img</td>
+                <td><b>file.0xe289f8c20e10.0xe289f701dcf0.ImageSectionObject.rasadhlp.dll.img</b></td>
+                <td><code class="code-snippet">a538ffa3c695ab12d7053780bd602a724e85850ed0d6af5eec69655e35f9573a</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f6e17b30.0xe289f631fa20.ImageSectionObject.cryptbase.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f6e17b30.0xe289f631fa20.ImageSectionObject.cryptbase.dll.img</td>
+                <td><b>file.0xe289f6e17b30.0xe289f631fa20.ImageSectionObject.cryptbase.dll.img</b></td>
+                <td><code class="code-snippet">3fb735f2fff70d116dec74a78200073b83febf18789ecc29a1b1fc747b0fe8a3</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe-3.dat</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe-3.dat</td>
+                <td><b>file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe-3.dat</b></td>
+                <td><code class="code-snippet">0765e7a1d0e77535b15f8d283cfc14e867b75b48845cf53928e245263f851d40</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49ef3e0.0xe289f44dd8a0.ImageSectionObject.bcryptprimitives.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49ef3e0.0xe289f44dd8a0.ImageSectionObject.bcryptprimitives.dll.img</td>
+                <td><b>file.0xe289f49ef3e0.0xe289f44dd8a0.ImageSectionObject.bcryptprimitives.dll.img</b></td>
+                <td><code class="code-snippet">2f021c124d242948eeb5a5d630b11753cc9ce236d9bf4a36ca3ac455f2ea03b0</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe-1.dat</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe-1.dat</td>
+                <td><b>file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe-1.dat</b></td>
+                <td><code class="code-snippet">0765e7a1d0e77535b15f8d283cfc14e867b75b48845cf53928e245263f851d40</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f494e9c0.0xe289f492f7f0.ImageSectionObject.wow64cpu.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f494e9c0.0xe289f492f7f0.ImageSectionObject.wow64cpu.dll.img</td>
+                <td><b>file.0xe289f494e9c0.0xe289f492f7f0.ImageSectionObject.wow64cpu.dll.img</b></td>
+                <td><code class="code-snippet">6de919cd7afcedfb3a7c4ca493be8d94f3756a69eac76baba5d97be1d9f0e1e2</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe-3.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe-3.img</td>
+                <td><b>file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe-3.img</b></td>
+                <td><code class="code-snippet">5b508a9e09bdc20c727fa45912e638fc3c56db2a188cdaedd1c3417565e489d2</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d83e0.0xe289f44ee010.ImageSectionObject.psapi.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d83e0.0xe289f44ee010.ImageSectionObject.psapi.dll.img</td>
+                <td><b>file.0xe289f49d83e0.0xe289f44ee010.ImageSectionObject.psapi.dll.img</b></td>
+                <td><code class="code-snippet">7d62f1c8bfcad9c3d35627a67d949c16e930cc0a233ddc7716547f23716297c5</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d8d40.0xe289f49664d0.ImageSectionObject.sechost.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d8d40.0xe289f49664d0.ImageSectionObject.sechost.dll.img</td>
+                <td><b>file.0xe289f49d8d40.0xe289f49664d0.ImageSectionObject.sechost.dll.img</b></td>
+                <td><code class="code-snippet">06d829f13b091e9e2e8deed6cf784df5766a22975abcaef6e00343e387ed5e9b</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f63339a0.0xe289f6885010.ImageSectionObject.mscoreei.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f63339a0.0xe289f6885010.ImageSectionObject.mscoreei.dll.img</td>
+                <td><b>file.0xe289f63339a0.0xe289f6885010.ImageSectionObject.mscoreei.dll.img</b></td>
+                <td><code class="code-snippet">a705a3e5dfa6dac1bb9c81682c348bccafef25576a02f27037736f5c7251b44c</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f645d910.0xe289f759f8e0.ImageSectionObject.dnsapi.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f645d910.0xe289f759f8e0.ImageSectionObject.dnsapi.dll.img</td>
+                <td><b>file.0xe289f645d910.0xe289f759f8e0.ImageSectionObject.dnsapi.dll.img</b></td>
+                <td><code class="code-snippet">4b7be79dc469c2d58c966206307f7de7898f45ec723f200dc62a3dabf7049920</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c25dc0.0xe289f7365660.ImageSectionObject.System.Drawing.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c25dc0.0xe289f7365660.ImageSectionObject.System.Drawing.dll.img</td>
+                <td><b>file.0xe289f8c25dc0.0xe289f7365660.ImageSectionObject.System.Drawing.dll.img</b></td>
+                <td><code class="code-snippet">f479fb78a37cab349f1d911eeb102f1ebf248a600ffced0598cbc9c6e35d867a</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f66c2790.0xe289f687a010.ImageSectionObject.uxtheme.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f66c2790.0xe289f687a010.ImageSectionObject.uxtheme.dll.img</td>
+                <td><b>file.0xe289f66c2790.0xe289f687a010.ImageSectionObject.uxtheme.dll.img</b></td>
+                <td><code class="code-snippet">f24e359d5776fa81de252974b943a5996a828bebbf5c454b19299ec83df8fa11</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d9b50.0xe289f44ef5e0.ImageSectionObject.msvcrt.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d9b50.0xe289f44ef5e0.ImageSectionObject.msvcrt.dll.img</td>
+                <td><b>file.0xe289f49d9b50.0xe289f44ef5e0.ImageSectionObject.msvcrt.dll.img</b></td>
+                <td><code class="code-snippet">e81c03fbdc247fcbc74319650e584d4681e416dc2d0a3b7305e374698f27a705</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe.dat</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe.dat</td>
+                <td><b>file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe.dat</b></td>
+                <td><code class="code-snippet">0765e7a1d0e77535b15f8d283cfc14e867b75b48845cf53928e245263f851d40</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8917680.0xe289f75b5260.ImageSectionObject.mscorwks.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8917680.0xe289f75b5260.ImageSectionObject.mscorwks.dll.img</td>
+                <td><b>file.0xe289f8917680.0xe289f75b5260.ImageSectionObject.mscorwks.dll.img</b></td>
+                <td><code class="code-snippet">873a25a44bf862f347ea7d9910778fbf8384b5e28d9ad18002c20cc2edca2f30</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f644d290.0xe289f6437b20.ImageSectionObject.kernel.appcore.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f644d290.0xe289f6437b20.ImageSectionObject.kernel.appcore.dll.img</td>
+                <td><b>file.0xe289f644d290.0xe289f6437b20.ImageSectionObject.kernel.appcore.dll.img</b></td>
+                <td><code class="code-snippet">360da5eb179e54a00a68655e051511d4be3d55c8aa5e1a983469cf85d1f9ba16</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49aa1f0.0xe289f44f13d0.ImageSectionObject.oleaut32.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49aa1f0.0xe289f44f13d0.ImageSectionObject.oleaut32.dll.img</td>
+                <td><b>file.0xe289f49aa1f0.0xe289f44f13d0.ImageSectionObject.oleaut32.dll.img</b></td>
+                <td><code class="code-snippet">7e6681aaf13e6c4fc0229f4e2f5d9b3b36a300fd862213ec7375b0d917a68713</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f66cb8e0.0xe289f6ffb9b0.ImageSectionObject.njRAT.exe.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f66cb8e0.0xe289f6ffb9b0.ImageSectionObject.njRAT.exe.img</td>
+                <td><b>file.0xe289f66cb8e0.0xe289f6ffb9b0.ImageSectionObject.njRAT.exe.img</b></td>
+                <td><code class="code-snippet">f0ea4b9b1f849060cdbf6e67990ccd98ce5af884902c6d88b9566d13828bc3c0</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49a9570.0xe289f47e1440.ImageSectionObject.ws2_32.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49a9570.0xe289f47e1440.ImageSectionObject.ws2_32.dll.img</td>
+                <td><b>file.0xe289f49a9570.0xe289f47e1440.ImageSectionObject.ws2_32.dll.img</b></td>
+                <td><code class="code-snippet">6916f5c2f18e098fdc7caad8b4622245566deafd2662f5e509295d1848029242</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c1bcd0.0xe289f63034b0.ImageSectionObject.shfolder.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c1bcd0.0xe289f63034b0.ImageSectionObject.shfolder.dll.img</td>
+                <td><b>file.0xe289f8c1bcd0.0xe289f63034b0.ImageSectionObject.shfolder.dll.img</b></td>
+                <td><code class="code-snippet">e06eca4de788fff9d44d82580f39a2180dd7e7e9e2818bd98a0d4ac0ba1fed8e</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f6339120.0xe289f62dec80.ImageSectionObject.version.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f6339120.0xe289f62dec80.ImageSectionObject.version.dll.img</td>
+                <td><b>file.0xe289f6339120.0xe289f62dec80.ImageSectionObject.version.dll.img</b></td>
+                <td><code class="code-snippet">4489c8a029ac61d08afc0b85622e358c64d8a561676c28398da98f6ff2479455</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49a93e0.0xe289f44f1b20.ImageSectionObject.win32u.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49a93e0.0xe289f44f1b20.ImageSectionObject.win32u.dll.img</td>
+                <td><b>file.0xe289f49a93e0.0xe289f44f1b20.ImageSectionObject.win32u.dll.img</b></td>
+                <td><code class="code-snippet">f91eee2ff8e64d19e8a224cb8bac9e825c464fccf6c7f417ed912cdc8f6566f7</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d9510.0xe289f4966730.ImageSectionObject.gdi32.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d9510.0xe289f4966730.ImageSectionObject.gdi32.dll.img</td>
+                <td><b>file.0xe289f49d9510.0xe289f4966730.ImageSectionObject.gdi32.dll.img</b></td>
+                <td><code class="code-snippet">2f2a55773905cbf050c44e9aec4fb4385cd926847a878d3eceb923722ec96a54</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d9830.0xe289f49659f0.ImageSectionObject.KernelBase.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d9830.0xe289f49659f0.ImageSectionObject.KernelBase.dll.img</td>
+                <td><b>file.0xe289f49d9830.0xe289f49659f0.ImageSectionObject.KernelBase.dll.img</b></td>
+                <td><code class="code-snippet">4fe1dec41b9b7ecc48e638bf453cc2e4cec4d173c07e3a89bd039ed87373a37d</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f89187b0.0xe289f7490510.ImageSectionObject.msvcr80.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f89187b0.0xe289f7490510.ImageSectionObject.msvcr80.dll.img</td>
+                <td><b>file.0xe289f89187b0.0xe289f7490510.ImageSectionObject.msvcr80.dll.img</b></td>
+                <td><code class="code-snippet">2f7732f3e4338605fde8c5638b5c8237a44bac72467f6d952268c94cb08198d5</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f66d03e0.0xe289f6a31cf0.ImageSectionObject.IPHLPAPI.DLL.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f66d03e0.0xe289f6a31cf0.ImageSectionObject.IPHLPAPI.DLL.img</td>
+                <td><b>file.0xe289f66d03e0.0xe289f6a31cf0.ImageSectionObject.IPHLPAPI.DLL.img</b></td>
+                <td><code class="code-snippet">5e978856e3dc8ccb47d2105a5c2848a61f449b34691da251e6dedfe60e081df0</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d9e70.0xe289f486b810.ImageSectionObject.bcrypt.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d9e70.0xe289f486b810.ImageSectionObject.bcrypt.dll.img</td>
+                <td><b>file.0xe289f49d9e70.0xe289f486b810.ImageSectionObject.bcrypt.dll.img</b></td>
+                <td><code class="code-snippet">ac42c8647fa8c010362d0ed3f878637d9928be3d9ccaef3fef3b75c1bbd4d13a</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe-2.dat</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe-2.dat</td>
+                <td><b>file.0xe289f620de10.0xe289f820d4f0.DataSectionObject.njRAT.exe-2.dat</b></td>
+                <td><code class="code-snippet">0765e7a1d0e77535b15f8d283cfc14e867b75b48845cf53928e245263f851d40</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d8bb0.0xe289f4966bf0.ImageSectionObject.advapi32.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d8bb0.0xe289f4966bf0.ImageSectionObject.advapi32.dll.img</td>
+                <td><b>file.0xe289f49d8bb0.0xe289f4966bf0.ImageSectionObject.advapi32.dll.img</b></td>
+                <td><code class="code-snippet">73bfe470a08a465b2043a23960fe369a43d6f810f51955a95509dee7e9ddc599</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f66d16a0.0xe289f7365810.ImageSectionObject.Accessibility.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f66d16a0.0xe289f7365810.ImageSectionObject.Accessibility.dll.img</td>
+                <td><b>file.0xe289f66d16a0.0xe289f7365810.ImageSectionObject.Accessibility.dll.img</b></td>
+                <td><code class="code-snippet">a548492627b6a41ba4cdbb9dcf7d135f34c4e69e77ce88fd8cf54661e62fdf6e</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f633a700.0xe289f638b7f0.ImageSectionObject.ntmarta.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f633a700.0xe289f638b7f0.ImageSectionObject.ntmarta.dll.img</td>
+                <td><b>file.0xe289f633a700.0xe289f638b7f0.ImageSectionObject.ntmarta.dll.img</b></td>
+                <td><code class="code-snippet">a1e432cf599bbb8c769e73a1a24bed1dbdccfdcdee80cb0f3634978e8b994785</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49a9d40.0xe289f486b5b0.ImageSectionObject.shlwapi.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49a9d40.0xe289f486b5b0.ImageSectionObject.shlwapi.dll.img</td>
+                <td><b>file.0xe289f49a9d40.0xe289f486b5b0.ImageSectionObject.shlwapi.dll.img</b></td>
+                <td><code class="code-snippet">dd79f6dda10b05d846a52f10afe71f44ce578762b782fc00357d01e0ed748585</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c26270.0xe289f62ff9c0.ImageSectionObject.System.Windows.Forms.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c26270.0xe289f62ff9c0.ImageSectionObject.System.Windows.Forms.dll.img</td>
+                <td><b>file.0xe289f8c26270.0xe289f62ff9c0.ImageSectionObject.System.Windows.Forms.dll.img</b></td>
+                <td><code class="code-snippet">f42f20fb99b62d088c06af23c5f02b7c9178d2d97d746b58f096c8110e7d686b</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c255f0.0xe289f62fc060.ImageSectionObject.System.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c255f0.0xe289f62fc060.ImageSectionObject.System.dll.img</td>
+                <td><b>file.0xe289f8c255f0.0xe289f62fc060.ImageSectionObject.System.dll.img</b></td>
+                <td><code class="code-snippet">38f6ca2e3b6d387bdfb33fdbf7ed8966506a0d8fd2b35bd93c28c018cbf439d7</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f6b10700.0xe289f7058dc0.ImageSectionObject.apphelp.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f6b10700.0xe289f7058dc0.ImageSectionObject.apphelp.dll.img</td>
+                <td><b>file.0xe289f6b10700.0xe289f7058dc0.ImageSectionObject.apphelp.dll.img</b></td>
+                <td><code class="code-snippet">0274790c14cdcf7624182446904fe5c07caad6c0c82867d378c6773786f5b337</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49aa6a0.0xe289f44f1d50.ImageSectionObject.ucrtbase.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49aa6a0.0xe289f44f1d50.ImageSectionObject.ucrtbase.dll.img</td>
+                <td><b>file.0xe289f49aa6a0.0xe289f44f1d50.ImageSectionObject.ucrtbase.dll.img</b></td>
+                <td><code class="code-snippet">83d35c9d66a0b1c08421c394ee8d045bb8ac8657e5fdce667c6295d590c1cd39</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f6e0be20.0xe289f6b99010.ImageSectionObject.SearchApp.exe.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f6e0be20.0xe289f6b99010.ImageSectionObject.SearchApp.exe.img</td>
+                <td><b>file.0xe289f6e0be20.0xe289f6b99010.ImageSectionObject.SearchApp.exe.img</b></td>
+                <td><code class="code-snippet">10208ed6e2f4bc405bdad45d37393376a334e0f5cb69663050b62687574c5be5</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8922bc0.0xe289f7368750.ImageSectionObject.windows.exe.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8922bc0.0xe289f7368750.ImageSectionObject.windows.exe.img</td>
+                <td><b>file.0xe289f8922bc0.0xe289f7368750.ImageSectionObject.windows.exe.img</b></td>
+                <td><code class="code-snippet">17f3b99b22edc8e0a7bb6d7aeccf8a8f872720bfdadd827a796ccb0f5ec4fe33</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f66c9810.0xe289f4b99290.ImageSectionObject.rsaenh.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f66c9810.0xe289f4b99290.ImageSectionObject.rsaenh.dll.img</td>
+                <td><b>file.0xe289f66c9810.0xe289f4b99290.ImageSectionObject.rsaenh.dll.img</b></td>
+                <td><code class="code-snippet">d04d3f4670e6d5ac8fb8bf03b30d1be102bc7660cd8571413116f32bd4087ba5</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f633c190.0xe289f6383270.ImageSectionObject.profapi.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f633c190.0xe289f6383270.ImageSectionObject.profapi.dll.img</td>
+                <td><b>file.0xe289f633c190.0xe289f6383270.ImageSectionObject.profapi.dll.img</b></td>
+                <td><code class="code-snippet">8e48e53f01b93122608d658837fffd3962a3d16f0e0e9db247dc65631d934308</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c23390.0xe289f62fe730.ImageSectionObject.mscorlib.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c23390.0xe289f62fe730.ImageSectionObject.mscorlib.dll.img</td>
+                <td><b>file.0xe289f8c23390.0xe289f62fe730.ImageSectionObject.mscorlib.dll.img</b></td>
+                <td><code class="code-snippet">3da1db580af5b6718d841b7cb5bbbbeb56237acdfa5c0f63a52091d09936adeb</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49a9bb0.0xe289f1e4fa70.ImageSectionObject.rpcrt4.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49a9bb0.0xe289f1e4fa70.ImageSectionObject.rpcrt4.dll.img</td>
+                <td><b>file.0xe289f49a9bb0.0xe289f1e4fa70.ImageSectionObject.rpcrt4.dll.img</b></td>
+                <td><code class="code-snippet">3fa3d471af4f3dd690c6542220a33bf7325f7820b3d3df80d1249ad237436ef1</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c25780.0xe289f77764f0.ImageSectionObject.Microsoft.VisualBasic.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c25780.0xe289f77764f0.ImageSectionObject.Microsoft.VisualBasic.dll.img</td>
+                <td><b>file.0xe289f8c25780.0xe289f77764f0.ImageSectionObject.Microsoft.VisualBasic.dll.img</b></td>
+                <td><code class="code-snippet">626e42a1ae9fa118ba737a637514c9756df1ae3f8ed152f6d7d7b5b6b875d3ba</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f47fb0a0.0xe289f4412010.ImageSectionObject.ntdll.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f47fb0a0.0xe289f4412010.ImageSectionObject.ntdll.dll.img</td>
+                <td><b>file.0xe289f47fb0a0.0xe289f4412010.ImageSectionObject.ntdll.dll.img</b></td>
+                <td><code class="code-snippet">05fa300a7cff1fa8b093b073b1e96fdd3708e337f0c3d955e1b6d1fa2afa0871</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f489b890.0xe289f492a2e0.ImageSectionObject.wow64win.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f489b890.0xe289f492a2e0.ImageSectionObject.wow64win.dll.img</td>
+                <td><b>file.0xe289f489b890.0xe289f492a2e0.ImageSectionObject.wow64win.dll.img</b></td>
+                <td><code class="code-snippet">ccfff2d8dbe1dbe0cf91d5c37ea9295a3f701c1630cd64245586a9d05dc27700</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe-1.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe-1.img</td>
+                <td><b>file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe-1.img</b></td>
+                <td><code class="code-snippet">5b508a9e09bdc20c727fa45912e638fc3c56db2a188cdaedd1c3417565e489d2</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d80c0.0xe289f4966010.ImageSectionObject.msctf.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d80c0.0xe289f4966010.ImageSectionObject.msctf.dll.img</td>
+                <td><b>file.0xe289f49d80c0.0xe289f4966010.ImageSectionObject.msctf.dll.img</b></td>
+                <td><code class="code-snippet">d08260fbc7d5257e2dd67daa68c652a0a044334563249430bd6e10552c710183</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f63387c0.0xe289f61f2240.ImageSectionObject.windows.storage.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f63387c0.0xe289f61f2240.ImageSectionObject.windows.storage.dll.img</td>
+                <td><b>file.0xe289f63387c0.0xe289f61f2240.ImageSectionObject.windows.storage.dll.img</b></td>
+                <td><code class="code-snippet">cddc355c27036a5b6d153989ff870763504d2778d8452829e71e1e18e40feac6</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49a9700.0xe289f1e4f5b0.ImageSectionObject.kernel32.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49a9700.0xe289f1e4f5b0.ImageSectionObject.kernel32.dll.img</td>
+                <td><b>file.0xe289f49a9700.0xe289f1e4f5b0.ImageSectionObject.kernel32.dll.img</b></td>
+                <td><code class="code-snippet">68c743d70a0da01604968c51895936058f61be1ad91e851db6df22f192e5f852</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f489c380.0xe289f492c820.ImageSectionObject.wow64.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f489c380.0xe289f492c820.ImageSectionObject.wow64.dll.img</td>
+                <td><b>file.0xe289f489c380.0xe289f492c820.ImageSectionObject.wow64.dll.img</b></td>
+                <td><code class="code-snippet">920d2e2a9cedfb58bbd349232e6dfd5be2bc11954e28b0c0afd1c58b65898cc2</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c26bd0.0xe289f62fc060.ImageSectionObject.System.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c26bd0.0xe289f62fc060.ImageSectionObject.System.dll.img</td>
+                <td><b>file.0xe289f8c26bd0.0xe289f62fc060.ImageSectionObject.System.dll.img</b></td>
+                <td><code class="code-snippet">38f6ca2e3b6d387bdfb33fdbf7ed8966506a0d8fd2b35bd93c28c018cbf439d7</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49a9890.0xe289f486b350.ImageSectionObject.shell32.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49a9890.0xe289f486b350.ImageSectionObject.shell32.dll.img</td>
+                <td><b>file.0xe289f49a9890.0xe289f486b350.ImageSectionObject.shell32.dll.img</b></td>
+                <td><code class="code-snippet">8fe34cbe17fbc43208b76b071754a177beb1fb8cd42531b102913242cf746c20</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe.img</td>
+                <td><b>file.0xe289f620de10.0xe289f77768b0.ImageSectionObject.njRAT.exe.img</b></td>
+                <td><code class="code-snippet">5b508a9e09bdc20c727fa45912e638fc3c56db2a188cdaedd1c3417565e489d2</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d9380.0xe289f4964c30.ImageSectionObject.msvcp_win.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d9380.0xe289f4964c30.ImageSectionObject.msvcp_win.dll.img</td>
+                <td><b>file.0xe289f49d9380.0xe289f4964c30.ImageSectionObject.msvcp_win.dll.img</b></td>
+                <td><code class="code-snippet">5d907232ecfe8b3de23932678605a936dae4a0eeba3a98c72816ff5ca4f09c4b</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f47fc910.0xe289f47e8c70.ImageSectionObject.ntdll.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f47fc910.0xe289f47e8c70.ImageSectionObject.ntdll.dll.img</td>
+                <td><b>file.0xe289f47fc910.0xe289f47e8c70.ImageSectionObject.ntdll.dll.img</b></td>
+                <td><code class="code-snippet">475187bc756471c021c985187218a1b52cafef02024de838567c4683b4d60e67</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f49d91f0.0xe289f48d7010.ImageSectionObject.user32.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f49d91f0.0xe289f48d7010.ImageSectionObject.user32.dll.img</td>
+                <td><b>file.0xe289f49d91f0.0xe289f48d7010.ImageSectionObject.user32.dll.img</b></td>
+                <td><code class="code-snippet">1151d1f3d926dd3159a5e9c1497ff78578ccb57d63e86640233933d2ba7bbe05</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f633d5e0.0xe289f63864d0.ImageSectionObject.cryptsp.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f633d5e0.0xe289f63864d0.ImageSectionObject.cryptsp.dll.img</td>
+                <td><b>file.0xe289f633d5e0.0xe289f63864d0.ImageSectionObject.cryptsp.dll.img</b></td>
+                <td><code class="code-snippet">21d22aacdc43bb5f98fc1b8eaebffc29ea55721a7a013f42151c0ba4720d54c7</code></td>
+            </tr>
+            
+            <tr>
+                <td><code>file.0xe289f8c27530.0xe289f62ff9c0.ImageSectionObject.System.Windows.Forms.dll.img</code></td>
+                <td>results/EXE/Scan_EXE_20261014_131018/extracted_exes/file.0xe289f8c27530.0xe289f62ff9c0.ImageSectionObject.System.Windows.Forms.dll.img</td>
+                <td><b>file.0xe289f8c27530.0xe289f62ff9c0.ImageSectionObject.System.Windows.Forms.dll.img</b></td>
+                <td><code class="code-snippet">f42f20fb99b62d088c06af23c5f02b7c9178d2d97d746b58f096c8110e7d686b</code></td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+</body>
+</html>
