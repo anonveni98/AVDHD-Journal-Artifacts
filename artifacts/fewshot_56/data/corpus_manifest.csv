@@ -1,0 +1,58 @@
+name,folder,label,bytes,GiB,role,sha256
+dfrws2016ram.raw,Downloaded/Benign,benign,971065344,0.9,query,TODO: not supplied
+stuxnet.vmem,Downloaded/Benign,malicious,536870912,0.5,excluded (Windows XP),TODO: not supplied
+AsyncRAT_Win10.mem,Downloaded/Malicious,malicious,2147483648,2,query,TODO: not supplied
+Attack2_process_Injection_NimPlantv2malware.mem,Downloaded/Malicious,malicious,5368709120,5,query,TODO: not supplied
+Challenge-NotchItUp.raw,Downloaded/Malicious,malicious,1610547200,1.5,query,TODO: not supplied
+CobaltStrike_Injection_2.mem,Downloaded/Malicious,malicious,6740246528,6.28,query,TODO: not supplied
+ColbaltStrike_memdump.mem,Downloaded/Malicious,malicious,2147483648,2,query,TODO: not supplied
+Houseplant CTF 2020imagery.raw,Downloaded/Malicious,malicious,2147483648,2,query,TODO: not supplied
+MasonRATmemdump.mem,Downloaded/Malicious,malicious,5368709120,5,query,TODO: not supplied
+PSExec.py Activity_Win2012_clean.mem,Downloaded/Malicious,malicious,536805376,0.5,query,TODO: not supplied
+wannacry.raw,Downloaded/Malicious,malicious,536870912,0.5,support (M),TODO: not supplied
+Win10_Unknown.mem,Downloaded/Malicious,malicious,7516192768,7,query,TODO: not supplied
+w10E-ART-memory.raw,Generated/Atomic,malicious,2287859560,2.13,query,TODO: not supplied
+AgentTesla.dmp,Generated/Benign,benign,2147491840,2,support (B),TODO: not supplied
+BumbleBee_Clean.dmp,Generated/Benign,benign,1073750016,1,query,TODO: not supplied
+Clean_njRAT.dmp,Generated/Benign,benign,1073750016,1,support (B),TODO: not supplied
+Cobalt_Clean.dmp,Generated/Benign,benign,1073750016,1,query,TODO: not supplied
+Covter_CLEAN_11.dmp,Generated/Benign,benign,1073750016,1,query,TODO: not supplied
+DarkHydrus_clean.dmp,Generated/Benign,benign,1072754688,1,query,TODO: not supplied
+DESKTOP-BHAU49S-20261005-092145.dmp,Generated/Benign,benign,1072754688,1,support (B),TODO: not supplied
+DESKTOP-FP0CBD7-20260923-090410.dmp,Generated/Benign,benign,1072754688,1,support (B),TODO: not supplied
+Dyre_Clean.dmp,Generated/Benign,benign,1073750016,1,query,TODO: not supplied
+Emotet-NimarOS.vmem,Generated/Benign,benign,1073741824,1,query,TODO: not supplied
+FormBook_Clean.dmp,Generated/Benign,benign,1072754688,1,query,TODO: not supplied
+PlugX.vmem,Generated/Benign,benign,1073741824,1,query,TODO: not supplied
+PlugXzoo.dmp,Generated/Benign,benign,1073750016,1,support (B),TODO: not supplied
+PlugXzoo_Wind10.dmp,Generated/Benign,benign,1073750016,1,query,TODO: not supplied
+Poweliks_11.dmp,Generated/Benign,benign,1073750016,1,support (B),TODO: not supplied
+ShadowHammer_CLEAN.dmp,Generated/Benign,benign,1073750016,1,support (B),TODO: not supplied
+Shylock_Clean.dmp,Generated/Benign,benign,1073750016,1,support (B),TODO: not supplied
+TrojanCovter_CLEAN_11.dmp,Generated/Benign,benign,1073750016,1,support (B),TODO: not supplied
+Turla2_Clean.dmp,Generated/Benign,benign,2147491840,2,query,TODO: not supplied
+URLSnif_WikiLoader_DESKTOP-BHAU49S-20261005-102354.dmp,Generated/Benign,benign,1072754688,1,support (B),TODO: not supplied
+Vidar_Clean.dmp,Generated/Benign,benign,1072754688,1,query,TODO: not supplied
+Windows_11_Clean.dmp,Generated/Benign,benign,1073750016,1,query,TODO: not supplied
+ACRStealer_LummaStelaer_ValleyRAT_DESKTOP-TEQHNA3-20261006-093241.dmp,Generated/MalwareBazaar,malicious,1072754688,1,support (M),TODO: not supplied
+BumbleBee.dmp,Generated/MalwareBazaar,malicious,1073750016,1,support (M),TODO: not supplied
+DarkME_hydra.dmp,Generated/MalwareBazaar,malicious,1073750016,1,support (M),TODO: not supplied
+Emotet-6217dc5a.dmp,Generated/MalwareBazaar,malicious,1073750016,1,support (M),TODO: not supplied
+LokiBot.dmp,Generated/MalwareBazaar,malicious,1073750016,1,support (M),TODO: not supplied
+LokiBot_DumpIT_DESKTOP-BS7LM2J-20261005-080504.dmp,Generated/MalwareBazaar,malicious,1072754688,1,query,TODO: not supplied
+PikaBot_DESKTOP-5NGUJT2-20260924-053038.dmp,Generated/MalwareBazaar,malicious,1072754688,1,support (M),TODO: not supplied
+PlugX-8e06cb49.vmem,Generated/MalwareBazaar,malicious,1073741824,1,query,TODO: not supplied
+URSnif_WikiLoader_DESKTOP-BHAU49S-20261006-052012.dmp,Generated/MalwareBazaar,malicious,1072754688,1,query,TODO: not supplied
+VIDAR_DESKTOP-FP0CBD7-20260923-101607.dmp,Generated/MalwareBazaar,malicious,1072754688,1,support (M),TODO: not supplied
+AgentTesla.dmp,Generated/TheZoo,malicious,2147491840,2,query,TODO: not supplied
+DarkHydrus.dmp,Generated/TheZoo,malicious,1073750016,1,support (M),TODO: not supplied
+Dyre.dmp,Generated/TheZoo,malicious,1073750016,1,query,TODO: not supplied
+MustangPanda.dmp,Generated/TheZoo,malicious,1073750016,1,query,TODO: not supplied
+njRAT.dmp,Generated/TheZoo,malicious,1073750016,1,support (M),TODO: not supplied
+PlugXzoo.dmp,Generated/TheZoo,malicious,1073750016,1,query,TODO: not supplied
+Poweliks.dmp,Generated/TheZoo,malicious,1073750016,1,query,TODO: not supplied
+shadowblue_hammer_acr.dmp,Generated/TheZoo,malicious,1073750016,1,query,TODO: not supplied
+ShyLock_SofacyCarberp.dmp,Generated/TheZoo,malicious,1073750016,1,query,TODO: not supplied
+TrojanCovter.dmp,Generated/TheZoo,malicious,1073750016,1,query,TODO: not supplied
+Turla.dmp,Generated/TheZoo,malicious,2147491840,2,query,TODO: not supplied
+Zeus_GameOver.dmp,Generated/TheZoo,malicious,1073750016,1,query,TODO: not supplied

@@ -1,6 +1,6 @@
 # Table 1: Supervised DLL / Module Scoring Model (26 Features)
 
-**Companion Artifact for *Forensic Science International: Digital Investigation***  
+**Companion Artifact for *[Journal of Computer Science and Technology (JCST)](https://jcst.ict.ac.cn/)***  
 **Model Artifacts:** Random Forest (`dll_hijack_rf.pkl`; 150 trees, max depth 12, balanced class weights) and LightGBM (`dll_hijack_lgbm.pkl`; 200 estimators, learning rate 0.05, max depth 8, balanced class weights) over the 26-feature schema (`models/feature_names.json`).  
 **Training Matrix:** `features_dataset.csv` ($n = 51{,}742$ rows: $49{,}332$ benign, $2{,}410$ hijacked).
 

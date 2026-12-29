@@ -1,0 +1,541 @@
+{
+  "features": {
+    "proc_count": 97.0,
+    "proc_anomalous_ratio": 0.05154639175257732,
+    "proc_injected_count": 3.0,
+    "proc_scripting_count": 2.0,
+    "proc_masquerading_count": 0.0,
+    "proc_max_risk_score": 100.0,
+    "proc_high_risk_pid_count": 5.0,
+    "exe_baseline_violation_count": 3.0,
+    "exe_baseline_violation_ratio": 0.030927835051546393,
+    "exe_user_dir_count": 1.0,
+    "exe_mean_risk": 0.26804123711340205,
+    "exe_high_risk_count": 5.0,
+    "exe_unlinked_hidden_count": 0.0,
+    "exe_malware_name_match": 0.0,
+    "dll_total_count": 450.0,
+    "dll_baseline_violation_count": 43.0,
+    "dll_baseline_violation_ratio": 0.09555555555555556,
+    "dll_user_dir_count": 1.0,
+    "dll_proxy_target_count": 0.0,
+    "dll_side_loading_count": 0.0,
+    "dll_max_score": 40.0,
+    "dll_affected_pids_ratio": 0.030927835051546393,
+    "dll_high_risk_count": 0.0,
+    "composite_artifact_density": 0.5051546391752577,
+    "composite_injection_ratio": 0.030927835051546393,
+    "composite_threat_magnitude": 1.0,
+    "composite_baseline_conformance": 0.9159049360146252,
+    "composite_entropy_index": 1.0
+  },
+  "flagged_pids": [
+    {
+      "pid": 2956,
+      "name": "powershell.exe",
+      "path": "",
+      "risk_score": 100,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 5952,
+      "name": "procexp64.exe",
+      "path": "C:\\Users\\Win10\\Desktop\\procexp64.exe",
+      "risk_score": 100,
+      "reasons": [
+        "Process executable not recognized in baseline database",
+        "Executable executing from user AppData/Temp directory"
+      ]
+    },
+    {
+      "pid": 7300,
+      "name": "powershell.exe",
+      "path": "",
+      "risk_score": 100,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 5616,
+      "name": "PhoneExperienc",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\PhoneExperienceHost.exe",
+      "risk_score": 100,
+      "reasons": [
+        "Process executable not recognized in baseline database",
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 3112,
+      "name": "FTK Imager.exe",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\FTK Imager.exe",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    }
+  ],
+  "flagged_exes": [
+    {
+      "pid": 5616,
+      "name": "PhoneExperienc",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\PhoneExperienceHost.exe",
+      "score": 7,
+      "reasons": [
+        "Process executable not recognized in baseline database",
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 5952,
+      "name": "procexp64.exe",
+      "path": "C:\\Users\\Win10\\Desktop\\procexp64.exe",
+      "score": 6,
+      "reasons": [
+        "Process executable not recognized in baseline database",
+        "Executable executing from user AppData/Temp directory"
+      ]
+    },
+    {
+      "pid": 2956,
+      "name": "powershell.exe",
+      "path": "",
+      "score": 5,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 7300,
+      "name": "powershell.exe",
+      "path": "",
+      "score": 5,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 3112,
+      "name": "FTK Imager.exe",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\FTK Imager.exe",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    }
+  ],
+  "flagged_dlls": [
+    {
+      "pid": "5952",
+      "name": "procexp64.exe",
+      "path": "C:\\Users\\Win10\\Desktop\\procexp64.exe",
+      "score": 40,
+      "reasons": [
+        "Process binary running from user directory (AppData/Desktop/Temp)"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "hostfxr.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\hostfxr.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "Microsoft.Windows.AppLifecycle.Projection.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\Microsoft.Windows.AppLifecycle.Projection.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "System.Security.Cryptography.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\System.Security.Cryptography.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "YourPhone.Contracts.Managed.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\YourPhone.Contracts.Managed.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "YourPhone.Exp.WinRT.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\YourPhone.Exp.WinRT.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "YourPhone.Contracts.Exp.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\YourPhone.Contracts.Exp.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "Microsoft.Windows.ApplicationModel.Resources.Projection.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\Microsoft.Windows.ApplicationModel.Resources.Projection.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "YourPhone.YPP.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\YourPhone.YPP.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "DotNetty.Transport.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\DotNetty.Transport.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "Microsoft.Rest.ClientRuntime.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\Microsoft.Rest.ClientRuntime.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "System.Text.Encodings.Web.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\System.Text.Encodings.Web.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "YourPhone.Notifications.WinRT.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\YourPhone.Notifications.WinRT.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "YourPhone.ScreenMirroring.WinRT.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\YourPhone.ScreenMirroring.WinRT.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "Microsoft.Extensions.Primitives.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\Microsoft.Extensions.Primitives.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "Microsoft.Windows.Widgets.Projection.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\Microsoft.Windows.Widgets.Projection.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "5616",
+      "name": "YourPhone.Contracts.Background.ProxyStub.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.25042.96.0_x64__8wekyb3d8bbwe\\YourPhone.Contracts.Background.ProxyStub.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "LMS.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\LMS.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "adlib.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\adlib.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "adshared.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\adshared.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "adsharedfs.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\adsharedfs.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "adencrypt.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\adencrypt.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "adsharedfbfs.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\adsharedfbfs.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "ADIsoDLL.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\ADIsoDLL.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "efsdecrypter.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\efsdecrypter.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "ProfUISad64.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\ProfUISad64.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "boost_system-vc140-mt-1_59.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\boost_system-vc140-mt-1_59.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "boost_date_time-vc140-mt-1_59.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\boost_date_time-vc140-mt-1_59.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "LIBEAY32.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\LIBEAY32.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "LMS-FS.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\LMS-FS.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "boost_thread-vc140-mt-1_59.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\boost_thread-vc140-mt-1_59.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "libbfio.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\libbfio.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "icuuc57.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\icuuc57.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "icuin57.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\icuin57.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "boost_regex-vc140-mt-1_59.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\boost_regex-vc140-mt-1_59.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "boost_filesystem-vc140-mt-1_59.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\boost_filesystem-vc140-mt-1_59.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "cbfsdisk22.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\cbfsdisk22.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "adefs.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\adefs.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "adese.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\adese.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "adlotus.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\adlotus.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "boost_chrono-vc140-mt-1_59.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\boost_chrono-vc140-mt-1_59.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "icudt57.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\icudt57.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "3112",
+      "name": "ad_log.dll",
+      "path": "C:\\Program Files\\AccessData\\FTK Imager\\ad_log.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    }
+  ],
+  "injected_pids": [
+    5616,
+    7300,
+    2956
+  ],
+  "raw_process_count": 97,
+  "_meta": {
+    "folder": "Downloaded/Malicious",
+    "name": "ColbaltStrike_memdump.mem",
+    "label": 1,
+    "role": "--",
+    "elapsed_s": 195.42
+  }
+}

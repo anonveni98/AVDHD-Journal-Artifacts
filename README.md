@@ -5,9 +5,9 @@
 # AVDHD — Journal Paper Companion Artifacts
 
 **Complete Feature Specifications, Architectural Diagrams, Evaluation Screenshots & Reference Tables**  
-*Companion Repository for **Forensic Science International: Digital Investigation***
+*Companion Repository for **[Journal of Computer Science and Technology (JCST)](https://jcst.ict.ac.cn/)***
 
-[![Journal](https://img.shields.io/badge/Journal-FSI%3A%20Digital%20Investigation-1D4ED8?style=for-the-badge)](https://www.sciencedirect.com/journal/forensic-science-international-digital-investigation)
+[![Journal](https://img.shields.io/badge/Journal-JCST-1D4ED8?style=for-the-badge)](https://jcst.ict.ac.cn/)
 [![Supervised Model](https://img.shields.io/badge/Supervised%20Model-26%20Features-10B981?style=for-the-badge)](#table-1-supervised-dll--module-scoring-model-26-features)
 [![Few-Shot Classifier](https://img.shields.io/badge/Few--Shot%20Model-28%20Features-8B5CF6?style=for-the-badge)](#table-2-few-shot-prototypical-memory-image-classifier-28-features)
 [![Corpus Scans](https://img.shields.io/badge/Evaluation%20Scans-31%20DLL%20%E2%80%A2%2026%20EXE-0EA5E9?style=for-the-badge)](#corpus-evaluation-scans-31-dll--26-exe)
@@ -26,7 +26,7 @@
 
 ## Purpose & Code Availability
 
-This repository hosts the **official companion artifacts** for the manuscript *"AVDHD: Advanced Volatile Artifact and DLL Hijacking Detection Suite in Windows Memory Forensics"* submitted to **Forensic Science International: Digital Investigation**.
+This repository hosts the **official companion artifacts** for the manuscript *"AVDHD: Advanced Volatile Artifact and DLL Hijacking Detection Suite in Windows Memory Forensics"* prepared for the **[Journal of Computer Science and Technology (JCST)](https://jcst.ict.ac.cn/)**.
 
 It provides reviewers and readers with verifiable, transparent access to:
 1. Complete mathematical and implementation specifications of both learning subsystems (**Table 1: 26-feature Supervised DLL/Module Scorer** and **Table 2: 28-feature Few-Shot Memory-Image Classifier**), verified directly against the implemented models and datasets.
@@ -49,6 +49,7 @@ Use the direct links below when citing specific tables, specifications, figures,
 | **Table 1 (Markdown & CSV)** | 26-feature Supervised DLL / Module Scoring Model | [`artifacts/table1_supervised_26_features.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/table1_supervised_26_features.md) • [`.csv`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/table1_supervised_26_features.csv) |
 | **Table 2 (Markdown & CSV)** | 28-feature Few-Shot Memory-Image Classifier & Fisher Weights | [`artifacts/table2_fewshot_28_features.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/table2_fewshot_28_features.md) • [`.csv`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/table2_fewshot_28_features.csv) |
 | **Support Set Listing** | 20-image reference support set (10 Benign vs. 10 Malicious) | [`artifacts/support_set_20_images.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/support_set_20_images.md) |
+| **56-Image Few-Shot Evaluation** | Reproducible script, corpus manifest, cached 28-D profiles & full `fewshot_56_results.json` ($20$ support + $36$ queries; 56-image LOOCV) | [`fewshot_56_eval.py`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/fewshot_56/scripts/fewshot_56_eval.py) • [`fewshot_56_results.json`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/artifacts/fewshot_56/data/fewshot_56_results.json) |
 | **Architectural Figures** | 8 high-resolution PNG diagrams (`Fig. 1` – `Fig. 8`) | [`figures/`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/tree/main/figures) |
 | **System Screenshots** | 10 high-resolution Web GUI (Light Mode), HTML Report & CLI captures | [`screenshots/`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/tree/main/screenshots) |
 | **Scan Result Screenshots** | 26 curated DLL, EXE, ML, Few-Shot, VirusTotal & HTML-report captures with source listing | [`screenshots/scan_results/`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/tree/main/screenshots/scan_results) • [`README.md`](https://github.com/anonveni98/AVDHD-Journal-Artifacts/blob/main/screenshots/scan_results/README.md) |

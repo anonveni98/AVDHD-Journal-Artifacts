@@ -1,0 +1,176 @@
+{
+  "features": {
+    "proc_count": 95.0,
+    "proc_anomalous_ratio": 0.07368421052631578,
+    "proc_injected_count": 3.0,
+    "proc_scripting_count": 13.0,
+    "proc_masquerading_count": 0.0,
+    "proc_max_risk_score": 100.0,
+    "proc_high_risk_pid_count": 7.0,
+    "exe_baseline_violation_count": 4.0,
+    "exe_baseline_violation_ratio": 0.042105263157894736,
+    "exe_user_dir_count": 0.0,
+    "exe_mean_risk": 0.3894736842105263,
+    "exe_high_risk_count": 7.0,
+    "exe_unlinked_hidden_count": 0.0,
+    "exe_malware_name_match": 0.0,
+    "dll_total_count": 450.0,
+    "dll_baseline_violation_count": 0.0,
+    "dll_baseline_violation_ratio": 0.0,
+    "dll_user_dir_count": 0.0,
+    "dll_proxy_target_count": 0.0,
+    "dll_side_loading_count": 0.0,
+    "dll_max_score": 0.0,
+    "dll_affected_pids_ratio": 0.0,
+    "dll_high_risk_count": 0.0,
+    "composite_artifact_density": 0.07368421052631578,
+    "composite_injection_ratio": 0.031578947368421054,
+    "composite_threat_magnitude": 1.0,
+    "composite_baseline_conformance": 0.9926605504587156,
+    "composite_entropy_index": 1.0
+  },
+  "flagged_pids": [
+    {
+      "pid": 1852,
+      "name": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "risk_score": 100,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 3720,
+      "name": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "risk_score": 100,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 1404,
+      "name": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "risk_score": 100,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 1368,
+      "name": "dropper.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 2196,
+      "name": "unpacked_dropp",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 3908,
+      "name": "unpacked_dropp",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 5108,
+      "name": "unpacked_dropp",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    }
+  ],
+  "flagged_exes": [
+    {
+      "pid": 1852,
+      "name": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "score": 5,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 3720,
+      "name": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "score": 5,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 1404,
+      "name": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "score": 5,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 1368,
+      "name": "dropper.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 2196,
+      "name": "unpacked_dropp",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 3908,
+      "name": "unpacked_dropp",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 5108,
+      "name": "unpacked_dropp",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    }
+  ],
+  "flagged_dlls": [],
+  "injected_pids": [
+    3720,
+    1404,
+    1852
+  ],
+  "raw_process_count": 95,
+  "_meta": {
+    "folder": "Generated/TheZoo",
+    "name": "Poweliks.dmp",
+    "label": 1,
+    "role": "--",
+    "source": "reused_original_cache"
+  }
+}

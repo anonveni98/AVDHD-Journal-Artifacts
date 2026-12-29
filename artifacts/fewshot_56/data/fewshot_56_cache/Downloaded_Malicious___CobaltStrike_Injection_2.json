@@ -1,0 +1,610 @@
+{
+  "features": {
+    "proc_count": 192.0,
+    "proc_anomalous_ratio": 0.15104166666666666,
+    "proc_injected_count": 2.0,
+    "proc_scripting_count": 2.0,
+    "proc_masquerading_count": 0.0,
+    "proc_max_risk_score": 100.0,
+    "proc_high_risk_pid_count": 29.0,
+    "exe_baseline_violation_count": 28.0,
+    "exe_baseline_violation_ratio": 0.14583333333333334,
+    "exe_user_dir_count": 0.0,
+    "exe_mean_risk": 0.4895833333333333,
+    "exe_high_risk_count": 29.0,
+    "exe_unlinked_hidden_count": 0.0,
+    "exe_malware_name_match": 0.0,
+    "dll_total_count": 450.0,
+    "dll_baseline_violation_count": 4.0,
+    "dll_baseline_violation_ratio": 0.008888888888888889,
+    "dll_user_dir_count": 0.0,
+    "dll_proxy_target_count": 0.0,
+    "dll_side_loading_count": 0.0,
+    "dll_max_score": 30.0,
+    "dll_affected_pids_ratio": 0.010416666666666666,
+    "dll_high_risk_count": 0.0,
+    "composite_artifact_density": 0.171875,
+    "composite_injection_ratio": 0.010416666666666666,
+    "composite_threat_magnitude": 0.92,
+    "composite_baseline_conformance": 0.9501557632398754,
+    "composite_entropy_index": 1.0
+  },
+  "flagged_pids": [
+    {
+      "pid": 3248,
+      "name": "elastic-endpoi",
+      "path": "C:\\Program Files\\Elastic\\Endpoint\\elastic-endpoint.exe",
+      "risk_score": 100,
+      "reasons": [
+        "Process executable not recognized in baseline database",
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 14484,
+      "name": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "risk_score": 100,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 3368,
+      "name": "elastic-agent.exe",
+      "path": "C:\\Program Files\\Elastic\\Agent\\elastic-agent.exe",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 3376,
+      "name": "Sysmon.exe",
+      "path": "C:\\Windows\\Sysmon.exe",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 7348,
+      "name": "agentbeat.exe",
+      "path": "C:\\Program Files\\Elastic\\Agent\\data\\elastic-agent-8.18.0-1c9cf2\\components\\agentbeat.exe",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 7516,
+      "name": "agentbeat.exe",
+      "path": "C:\\Program Files\\Elastic\\Agent\\data\\elastic-agent-8.18.0-1c9cf2\\components\\agentbeat.exe",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 8364,
+      "name": "agentbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 8776,
+      "name": "agentbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 8880,
+      "name": "agentbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9020,
+      "name": "agentbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9208,
+      "name": "agentbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 4684,
+      "name": "agentbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9656,
+      "name": "agentbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9964,
+      "name": "agentbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 10020,
+      "name": "agentbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9628,
+      "name": "agentbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 68,
+      "name": "auditbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 7320,
+      "name": "winlogbeat.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 5996,
+      "name": "chrome.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 964,
+      "name": "chrome.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9672,
+      "name": "chrome.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 15100,
+      "name": "chrome.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 5184,
+      "name": "chrome.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 13008,
+      "name": "chrome.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 1416,
+      "name": "chrome.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 14308,
+      "name": "chrome.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 6616,
+      "name": "procexp64.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 4588,
+      "name": "PhoneExperienc",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 7640,
+      "name": "FTK Imager.exe",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    }
+  ],
+  "flagged_exes": [
+    {
+      "pid": 3248,
+      "name": "elastic-endpoi",
+      "path": "C:\\Program Files\\Elastic\\Endpoint\\elastic-endpoint.exe",
+      "score": 7,
+      "reasons": [
+        "Process executable not recognized in baseline database",
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 14484,
+      "name": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "score": 5,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 3368,
+      "name": "elastic-agent.exe",
+      "path": "C:\\Program Files\\Elastic\\Agent\\elastic-agent.exe",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 3376,
+      "name": "Sysmon.exe",
+      "path": "C:\\Windows\\Sysmon.exe",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 7348,
+      "name": "agentbeat.exe",
+      "path": "C:\\Program Files\\Elastic\\Agent\\data\\elastic-agent-8.18.0-1c9cf2\\components\\agentbeat.exe",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 7516,
+      "name": "agentbeat.exe",
+      "path": "C:\\Program Files\\Elastic\\Agent\\data\\elastic-agent-8.18.0-1c9cf2\\components\\agentbeat.exe",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 8364,
+      "name": "agentbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 8776,
+      "name": "agentbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 8880,
+      "name": "agentbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9020,
+      "name": "agentbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9208,
+      "name": "agentbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 4684,
+      "name": "agentbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9656,
+      "name": "agentbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9964,
+      "name": "agentbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 10020,
+      "name": "agentbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9628,
+      "name": "agentbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 68,
+      "name": "auditbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 7320,
+      "name": "winlogbeat.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 5996,
+      "name": "chrome.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 964,
+      "name": "chrome.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 9672,
+      "name": "chrome.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 15100,
+      "name": "chrome.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 5184,
+      "name": "chrome.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 13008,
+      "name": "chrome.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 1416,
+      "name": "chrome.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 14308,
+      "name": "chrome.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 6616,
+      "name": "procexp64.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 4588,
+      "name": "PhoneExperienc",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 7640,
+      "name": "FTK Imager.exe",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    }
+  ],
+  "flagged_dlls": [
+    {
+      "pid": "7348",
+      "name": "wpcap.dll",
+      "path": "C:\\Windows\\system32\\Npcap\\wpcap.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "7348",
+      "name": "packet.dll",
+      "path": "C:\\Windows\\system32\\Npcap\\packet.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "7516",
+      "name": "wpcap.dll",
+      "path": "C:\\Windows\\system32\\Npcap\\wpcap.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "7516",
+      "name": "packet.dll",
+      "path": "C:\\Windows\\system32\\Npcap\\packet.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    }
+  ],
+  "injected_pids": [
+    3248,
+    14484
+  ],
+  "raw_process_count": 192,
+  "_meta": {
+    "folder": "Downloaded/Malicious",
+    "name": "CobaltStrike_Injection_2.mem",
+    "label": 1,
+    "role": "query",
+    "source": "reused_original_cache"
+  }
+}

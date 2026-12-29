@@ -1,0 +1,483 @@
+{
+  "features": {
+    "proc_count": 148.0,
+    "proc_anomalous_ratio": 0.02702702702702703,
+    "proc_injected_count": 1.0,
+    "proc_scripting_count": 0.0,
+    "proc_masquerading_count": 0.0,
+    "proc_max_risk_score": 100.0,
+    "proc_high_risk_pid_count": 4.0,
+    "exe_baseline_violation_count": 4.0,
+    "exe_baseline_violation_ratio": 0.02702702702702703,
+    "exe_user_dir_count": 0.0,
+    "exe_mean_risk": 0.10810810810810811,
+    "exe_high_risk_count": 4.0,
+    "exe_unlinked_hidden_count": 0.0,
+    "exe_malware_name_match": 0.0,
+    "dll_total_count": 450.0,
+    "dll_baseline_violation_count": 40.0,
+    "dll_baseline_violation_ratio": 0.08888888888888889,
+    "dll_user_dir_count": 0.0,
+    "dll_proxy_target_count": 0.0,
+    "dll_side_loading_count": 0.0,
+    "dll_max_score": 30.0,
+    "dll_affected_pids_ratio": 0.02027027027027027,
+    "dll_high_risk_count": 0.0,
+    "composite_artifact_density": 0.2972972972972973,
+    "composite_injection_ratio": 0.006756756756756757,
+    "composite_threat_magnitude": 0.72,
+    "composite_baseline_conformance": 0.9264214046822743,
+    "composite_entropy_index": 0.85
+  },
+  "flagged_pids": [
+    {
+      "pid": 2612,
+      "name": "SkypeApp.exe",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\SkypeApp.exe",
+      "risk_score": 100,
+      "reasons": [
+        "Process executable not recognized in baseline database",
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 5188,
+      "name": "WinStore.App.e",
+      "path": "",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 2328,
+      "name": "SkypeBackgroun",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\SkypeBackgroundHost.exe",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 2792,
+      "name": "FTK Imager.exe",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\FTK Imager.exe",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    }
+  ],
+  "flagged_exes": [
+    {
+      "pid": 2612,
+      "name": "SkypeApp.exe",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\SkypeApp.exe",
+      "score": 7,
+      "reasons": [
+        "Process executable not recognized in baseline database",
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 5188,
+      "name": "WinStore.App.e",
+      "path": "",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 2328,
+      "name": "SkypeBackgroun",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\SkypeBackgroundHost.exe",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 2792,
+      "name": "FTK Imager.exe",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\FTK Imager.exe",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    }
+  ],
+  "flagged_dlls": [
+    {
+      "pid": "2612",
+      "name": "SkypeApp.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\SkypeApp.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "SharedLibrary.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.NET.Native.Framework.2.2_2.2.27405.0_x64__8wekyb3d8bbwe\\SharedLibrary.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "mrt100_app.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.NET.Native.Runtime.2.2_2.2.27328.0_x64__8wekyb3d8bbwe\\mrt100_app.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "yoga.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\yoga.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "ImagePipelineNative.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\ImagePipelineNative.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "ChakraBridge.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\ChakraBridge.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "Microsoft.Graphics.Canvas.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\Microsoft.Graphics.Canvas.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "SkypeProxiesAndStubs.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\SkypeProxiesAndStubs.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "LibWrapper.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\LibWrapper.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "skypert.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\skypert.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "RtmMediaManager.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\RtmMediaManager.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "ssScreenVVS2.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\ssScreenVVS2.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2612",
+      "name": "RtmMvrUap.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\RtmMvrUap.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2328",
+      "name": "SkypeProxiesAndStubs.dll",
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c\\SkypeProxiesAndStubs.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "MSVCR100.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\MSVCR100.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "cximage.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\cximage.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "MSVCP100.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\MSVCP100.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "mfc100u.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\mfc100u.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "LMS.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\LMS.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "LIBEAY32.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\LIBEAY32.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "adshattrdefs.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\adshattrdefs.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "boost_date_time-vc100-mt-1_49.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\boost_date_time-vc100-mt-1_49.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "ADIsoDLL.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\ADIsoDLL.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "adefs.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\adefs.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "LMS-FS.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\LMS-FS.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "adencrypt.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\adencrypt.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "adtz_globals.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\adtz_globals.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "boost_regex-vc100-mt-1_49.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\boost_regex-vc100-mt-1_49.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "da7zip.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\da7zip.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "icuuc51.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\icuuc51.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "icudt51.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\icudt51.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "boost_thread-vc100-mt-1_49.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\boost_thread-vc100-mt-1_49.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "boost_system-vc100-mt-1_49.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\boost_system-vc100-mt-1_49.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "boost_filesystem-vc100-mt-1_49.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\boost_filesystem-vc100-mt-1_49.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "ProfUIS293ad32.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\ProfUIS293ad32.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "ad_log.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\ad_log.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "adfs_globals.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\adfs_globals.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "libbfio.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\libbfio.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "libvshadow.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\libvshadow.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "2792",
+      "name": "ad_globals.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\ad_globals.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    }
+  ],
+  "injected_pids": [
+    2612
+  ],
+  "raw_process_count": 148,
+  "_meta": {
+    "folder": "Downloaded/Malicious",
+    "name": "Win10_Unknown.mem",
+    "label": 1,
+    "role": "--",
+    "elapsed_s": 49.76
+  }
+}

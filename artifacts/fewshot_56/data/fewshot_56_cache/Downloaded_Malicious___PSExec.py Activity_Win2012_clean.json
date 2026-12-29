@@ -1,0 +1,400 @@
+{
+  "features": {
+    "proc_count": 34.0,
+    "proc_anomalous_ratio": 0.11764705882352941,
+    "proc_injected_count": 1.0,
+    "proc_scripting_count": 1.0,
+    "proc_masquerading_count": 0.0,
+    "proc_max_risk_score": 100.0,
+    "proc_high_risk_pid_count": 4.0,
+    "exe_baseline_violation_count": 3.0,
+    "exe_baseline_violation_ratio": 0.08823529411764706,
+    "exe_user_dir_count": 0.0,
+    "exe_mean_risk": 0.4117647058823529,
+    "exe_high_risk_count": 4.0,
+    "exe_unlinked_hidden_count": 0.0,
+    "exe_malware_name_match": 0.0,
+    "dll_total_count": 450.0,
+    "dll_baseline_violation_count": 31.0,
+    "dll_baseline_violation_ratio": 0.06888888888888889,
+    "dll_user_dir_count": 0.0,
+    "dll_proxy_target_count": 0.0,
+    "dll_side_loading_count": 0.0,
+    "dll_max_score": 30.0,
+    "dll_affected_pids_ratio": 0.08823529411764706,
+    "dll_high_risk_count": 0.0,
+    "composite_artifact_density": 1.0294117647058822,
+    "composite_injection_ratio": 0.029411764705882353,
+    "composite_threat_magnitude": 0.72,
+    "composite_baseline_conformance": 0.9297520661157025,
+    "composite_entropy_index": 0.85
+  },
+  "flagged_pids": [
+    {
+      "pid": 1932,
+      "name": "powershell.exe",
+      "path": "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "risk_score": 100,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 1160,
+      "name": "wlms.exe",
+      "path": "C:\\Windows\\system32\\wlms\\wlms.exe",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 1684,
+      "name": "taskhostex.exe",
+      "path": "C:\\Windows\\system32\\taskhostex.exe",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 1664,
+      "name": "FTK Imager.exe",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\FTK Imager.exe",
+      "risk_score": 75,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    }
+  ],
+  "flagged_exes": [
+    {
+      "pid": 1932,
+      "name": "powershell.exe",
+      "path": "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "score": 5,
+      "reasons": [
+        "PAGE_EXECUTE_READWRITE injected memory region detected (malfind)"
+      ]
+    },
+    {
+      "pid": 1160,
+      "name": "wlms.exe",
+      "path": "C:\\Windows\\system32\\wlms\\wlms.exe",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 1684,
+      "name": "taskhostex.exe",
+      "path": "C:\\Windows\\system32\\taskhostex.exe",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    },
+    {
+      "pid": 1664,
+      "name": "FTK Imager.exe",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\FTK Imager.exe",
+      "score": 3,
+      "reasons": [
+        "Process executable not recognized in baseline database"
+      ]
+    }
+  ],
+  "flagged_dlls": [
+    {
+      "pid": "1932",
+      "name": "MSVCR110_CLR0400.dll",
+      "path": "C:\\Windows\\SYSTEM32\\MSVCR110_CLR0400.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1932",
+      "name": "System.Numerics.ni.dll",
+      "path": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System.Numerics\\efd4817627484597aeebe7f19661660d\\System.Numerics.ni.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1932",
+      "name": "Microsoft.CSharp.ni.dll",
+      "path": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.CSharp\\09a7f974305bb9736746f8954f14e23a\\Microsoft.CSharp.ni.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1932",
+      "name": "System.Dynamic.ni.dll",
+      "path": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System.Dynamic\\fac3272c4c86bd5febb25fdefc38ac5a\\System.Dynamic.ni.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1076",
+      "name": "WSDMon.dll",
+      "path": "C:\\Windows\\System32\\WSDMon.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "LMS.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\LMS.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "cximage.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\cximage.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "mfc100u.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\mfc100u.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "MSVCR100.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\MSVCR100.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "ProfUIS293ad32.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\ProfUIS293ad32.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "MSVCP100.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\MSVCP100.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "boost_date_time-vc100-mt-1_49.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\boost_date_time-vc100-mt-1_49.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "adshattrdefs.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\adshattrdefs.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "LIBEAY32.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\LIBEAY32.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "ad_log.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\ad_log.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "adefs.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\adefs.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "ADIsoDLL.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\ADIsoDLL.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "LMS-FS.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\LMS-FS.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "adencrypt.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\adencrypt.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "boost_regex-vc100-mt-1_49.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\boost_regex-vc100-mt-1_49.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "adfs_globals.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\adfs_globals.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "adtz_globals.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\adtz_globals.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "libbfio.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\libbfio.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "libvshadow.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\libvshadow.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "ad_globals.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\ad_globals.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "da7zip.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\da7zip.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "boost_thread-vc100-mt-1_49.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\boost_thread-vc100-mt-1_49.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "icuuc51.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\icuuc51.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "boost_filesystem-vc100-mt-1_49.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\boost_filesystem-vc100-mt-1_49.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "boost_system-vc100-mt-1_49.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\boost_system-vc100-mt-1_49.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    },
+    {
+      "pid": "1664",
+      "name": "icudt51.dll",
+      "path": "C:\\Program Files (x86)\\AccessData\\FTK Imager\\icudt51.dll",
+      "score": 30,
+      "reasons": [
+        "DLL not found in baseline database"
+      ]
+    }
+  ],
+  "injected_pids": [
+    1932
+  ],
+  "raw_process_count": 34,
+  "_meta": {
+    "folder": "Downloaded/Malicious",
+    "name": "PSExec.py Activity_Win2012_clean.mem",
+    "label": 1,
+    "role": "--",
+    "elapsed_s": 148.0
+  }
+}

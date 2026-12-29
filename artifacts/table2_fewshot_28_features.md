@@ -1,6 +1,6 @@
 # Table 2: Few-Shot Prototypical Memory-Image Classifier (28 Features)
 
-**Companion Artifact for *Forensic Science International: Digital Investigation***  
+**Companion Artifact for *[Journal of Computer Science and Technology (JCST)](https://jcst.ict.ac.cn/)***  
 **Model Artifact:** `models/fewshot_model.json` ($`N = 20`$ support set: `10` benign, `10` malicious)
 
 ## Mathematical Formulation

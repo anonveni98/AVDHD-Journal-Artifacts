@@ -1,6 +1,6 @@
 # AVDHD Corpus Evaluation Scans (31 DLL-Mode + 26 EXE-Mode)
 
-This directory contains the complete forensic triage outputs (`.csv`, `.json`, and interactive `.html` reports) for all **57 evaluation runs** analyzed in Section 5 (`RQ1`) of the manuscript (*Forensic Science International: Digital Investigation*):
+This directory contains the complete forensic triage outputs (`.csv`, `.json`, and interactive `.html` reports) for all **57 evaluation runs** analyzed in Section 5 (`RQ1`) of the manuscript ([*Journal of Computer Science and Technology* (JCST)](https://jcst.ict.ac.cn/)):
 
 - **31 DLL-Mode Scans** (`dll_mode/`): `62,516` module instances across `31` scans (`84.9%` aggregate exact baseline match, `99.94%` candidate reduction).
 - **26 EXE-Mode Scans** (`exe_mode/`): `2,054` process records (`46` anomalies flagged across `132` `malfind` regions).
